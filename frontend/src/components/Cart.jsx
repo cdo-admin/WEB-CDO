@@ -136,8 +136,9 @@ function ModalShell({ p, onClose, children }) {
     <div id="spec-modal" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="sm-box">
         <div style={{ position: 'relative' }}>
-          {p.img && <div style={{ height: '9rem', background: '#0F172A', overflow: 'hidden' }}><img src={assetUrl(p.img)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9 }} /></div>}
-          <button type="button" aria-label={t('Tutup')} onClick={onClose} style={{ position: 'absolute', top: '.5rem', right: '.6rem', width: '2.1rem', height: '2.1rem', borderRadius: 9999, border: 0, background: 'rgba(255,255,255,.95)', fontSize: '1.3rem', lineHeight: 1, cursor: 'pointer' }}>&times;</button>
+          {/* Foto produk ditampilkan utuh (contain): dulu dipotong ke bingkai lebar 9rem sehingga tabung hanya terlihat bahunya. */}
+          {p.img && <div style={{ height: 'min(16rem, 34vh)', padding: '1rem', background: '#ffffff', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><img src={assetUrl(p.img)} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /></div>}
+          <button type="button" aria-label={t('Tutup')} onClick={onClose} style={{ position: 'absolute', top: '.5rem', right: '.6rem', width: '2.1rem', height: '2.1rem', borderRadius: 9999, border: '1px solid #e2e8f0', background: 'rgba(255,255,255,.95)', boxShadow: '0 2px 6px rgba(2,6,23,.15)', fontSize: '1.3rem', lineHeight: 1, cursor: 'pointer' }}>&times;</button>
         </div>
         <div style={{ padding: '1.25rem' }}>{children}</div>
       </div>
