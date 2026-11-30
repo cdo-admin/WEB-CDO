@@ -182,7 +182,7 @@ function OrderModal({ p, onClose, onAdded }) {
 
   return (
     <ModalShell p={p} onClose={onClose}>
-      <div style={{ fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', color: '#0284c7', fontWeight: 700 }}>{t(p.categoryLabel)}</div>
+      <div style={{ fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', color: '#0275b3', fontWeight: 700 }}>{t(p.categoryLabel)}</div>
       <h3 style={{ fontFamily: 'Montserrat,sans-serif', fontSize: '1.25rem', fontWeight: 700, color: '#0A192F', margin: '.2rem 0 1rem' }}>{p.title || p.name}</h3>
       {v && (
         <div style={{ marginTop: '.9rem' }}>
@@ -233,7 +233,7 @@ function InfoModal({ p, onClose, onOrder }) {
   const rows = (d.rows || []).map((r) => [SPEC_LABELS[r[0]] ? SPEC_LABELS[r[0]][en ? 1 : 0] : r[0], en ? r[2] : r[1]]);
   return (
     <ModalShell p={p} onClose={onClose}>
-      <div style={{ fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', color: '#0284c7', fontWeight: 700 }}>{t('Spesifikasi')} • {t(p.categoryLabel)}</div>
+      <div style={{ fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', color: '#0275b3', fontWeight: 700 }}>{t('Spesifikasi')} • {t(p.categoryLabel)}</div>
       <h3 style={{ fontFamily: 'Montserrat,sans-serif', fontSize: '1.25rem', fontWeight: 700, color: '#0A192F', margin: '.2rem 0 .8rem' }}>{p.title || p.name}</h3>
       <div style={{ borderTop: '1px solid #e2e8f0' }}>
         {rows.length ? rows.map((r, i) => (

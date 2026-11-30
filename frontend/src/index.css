@@ -27,7 +27,7 @@
   --color-oxygen-200: #bae6fd;
   --color-oxygen-400: #38bdf8;
   --color-oxygen-500: #0ea5e9;
-  --color-oxygen-600: #0284c7;
+  --color-oxygen-600: #0275b3;
 
   --color-platinum: #94a3b8;
   --color-gold-subtle: #d4af37;
@@ -253,8 +253,8 @@ h1, h2, h3, h4, h5, h6, .font-luxury-serif {
 }
 
 .btn-rolex-pill-dark:hover {
-  background: #0284c7;
-  border-color: #0284c7;
+  background: #0275b3;
+  border-color: #0275b3;
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -529,7 +529,7 @@ h1, h2, h3, h4, h5, h6, .font-luxury-serif {
   padding: 0.15rem 0.45rem;
   border-radius: 9999px;
   background-color: #e0f2fe;
-  color: #0284c7;
+  color: #0275b3;
   font-family: monospace;
 }
 
@@ -652,7 +652,7 @@ h1, h2, h3, h4, h5, h6, .font-luxury-serif {
 }
 
 /* Penanda menu halaman aktif (dulu disuntikkan main.js) */
-.nav-omega-link.nav-here{color:#0284c7!important;font-weight:700!important;padding-bottom:6px;background:linear-gradient(#0284c7,#0284c7) no-repeat left bottom/100% 2px}
+.nav-omega-link.nav-here{color:#0275b3!important;font-weight:700!important;padding-bottom:6px;background:linear-gradient(#0275b3,#0275b3) no-repeat left bottom/100% 2px}
 .nav-omega-link.nav-here::before,.nav-omega-link.nav-here::after{display:none!important}
 
 /* Keranjang, jendela spesifikasi (dulu disuntikkan cart.js) */
@@ -674,7 +674,7 @@ h1, h2, h3, h4, h5, h6, .font-luxury-serif {
 #spec-modal select,#spec-modal textarea,#spec-modal input.f{width:100%;border:1px solid #cbd5e1;border-radius:.25rem;padding:.55rem .7rem;font-size:.8rem;background:#fff;outline:0}
 #spec-modal select:focus,#spec-modal textarea:focus{border-color:#0ea5e9}
 .cart-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;padding:.8rem 1.4rem;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border:1px solid #0A192F;background:#0A192F;color:#fff;cursor:pointer;width:100%}
-.cart-btn:hover{background:#0284c7;border-color:#0284c7}.cart-btn.ghost{background:#fff;color:#0A192F}.cart-btn.ghost:hover{background:#f1f5f9;color:#0A192F;border-color:#0A192F}
+.cart-btn:hover{background:#0275b3;border-color:#0275b3}.cart-btn.ghost{background:#fff;color:#0A192F}.cart-btn.ghost:hover{background:#f1f5f9;color:#0A192F;border-color:#0A192F}
 
 /* Peta lokasi (dulu disuntikkan locations.js) */
 .cmap{border:1px solid #e2e8f0;border-radius:.125rem;overflow:hidden;box-shadow:0 10px 25px rgba(15,23,42,.08);background:#e2e8f0}
@@ -682,7 +682,7 @@ h1, h2, h3, h4, h5, h6, .font-luxury-serif {
 @media(max-width:640px){.cmap-view{height:340px}}
 .cmap-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.75rem;background:#fff;border-top:1px solid #e2e8f0;font-family:Roboto,sans-serif}
 .cmap-btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid #0A192F;background:#fff;color:#0A192F;border-radius:9999px;padding:.45rem .9rem;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none}
-.cmap-btn:hover{background:#0A192F;color:#fff}.cmap-btn.pri{background:#0A192F;color:#fff}.cmap-btn.pri:hover{background:#0284c7;border-color:#0284c7}
+.cmap-btn:hover{background:#0A192F;color:#fff}.cmap-btn.pri{background:#0A192F;color:#fff}.cmap-btn.pri:hover{background:#0275b3;border-color:#0275b3}
 .cmap-hint{margin-left:auto;font-size:.68rem;color:#64748b}
 .cmap-pin{width:34px;height:44px;filter:drop-shadow(0 4px 4px rgba(2,6,23,.35));cursor:pointer;transition:transform .15s}
 .cmap-pin:hover{transform:translateY(-3px) scale(1.08)}
@@ -694,7 +694,7 @@ h1, h2, h3, h4, h5, h6, .font-luxury-serif {
 
 /* Mode edit visual (halaman dibuka di dalam editor admin) */
 html.cms-editing .cms-hover{outline:2px dashed #38bdf8!important;outline-offset:2px;cursor:pointer!important}
-html.cms-editing .cms-sel{outline:3px solid #0284c7!important;outline-offset:2px}
+html.cms-editing .cms-sel{outline:3px solid #0275b3!important;outline-offset:2px}
 html.cms-editing [data-cms-hidden]{opacity:.35!important;outline:2px dashed #ef4444!important}
 html.cms-editing [data-cms-clone]{box-shadow:0 0 0 2px #10b981}
 html.cms-editing *{scroll-behavior:auto!important}
