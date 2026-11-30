@@ -245,6 +245,29 @@ h1, h2, h3, h4, h5, h6, .font-luxury-serif {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
+.btn-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 2.25rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #081326;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-hero-primary:hover {
+  background: #0275b3;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
 .btn-rolex-pill-dark {
   background: #081326;
   border: 1px solid #081326;
