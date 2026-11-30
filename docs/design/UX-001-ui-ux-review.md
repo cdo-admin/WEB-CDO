@@ -20,6 +20,7 @@ Severity: 4 = menghalangi tugas · 3 = besar · 2 = kecil · 1 = kosmetik.
 | 5 | Kontras teks kurang dari 4.5:1: biru aksen `#0284c7` (4.10:1 di putih, 3.84:1 di banner biru muda) dipakai untuk label, link, tombol hover; bar legal footer 3.75:1; teks bantuan form 2.56:1; warna status portofolio hijau 3.77:1 / oranye 3.19:1. | Hitung rasio (lihat `src/test/contrast.test.js`) | 1.4.3 | 3 | Token `sky-600`/`oxygen-600` → `#0275b3` (5.0:1) dan warna lain (`style(a11y)`) |
 | 6 | Ajakan utama (Ajukan Penawaran/RFQ) hanya ada di tombol header; Beranda tidak menutup dengan langkah berikutnya. Slot label di atas judul "Tentang" kosong. | Screenshot Beranda | Nielsen #6, #8 | 2 | CTA di hero + pita CTA (penawaran & WhatsApp) sebelum peta (`feat(home)`) |
 | 7 | Foto produk di jendela **Spesifikasi** / **Pesan** terpotong: foto hampir persegi (1080×912) dipaksa ke bingkai 480×144 dengan `object-fit: cover`, sehingga tabung hanya terlihat bagian bahunya. Dilaporkan pengguna. | Screenshot jendela Spesifikasi (desktop & HP) | Nielsen #8 | 2 | `contain` di bingkai lebih tinggi berlatar putih (`fix(cart)`, ca738ba) |
+| 8 | Foto di **kartu produk** (21 kartu gas & perlengkapan) juga dipotong `object-cover` ke bingkai 160–176px: 40–62% di desktop, sampai 71% di HP (LPG, Dewars, Cylinder, Cradle). Penyebab dasarnya: foto asli punya ruang putih sangat lebar (produk hanya 27–40% tinggi foto), jadi `contain` saja membuat produk tampak kecil. Dilaporkan pengguna. | Pemindaian otomatis rasio potong semua `<img>` + screenshot | Nielsen #8 | 2 | Margin putih foto dipangkas (produk tidak tersentuh) + `object-contain` di bingkai 208px (`fix(products)`) |
 
 Setiap perbaikan punya tes yang gagal sebelum perbaikan (`Cart.test.jsx`, `Header.test.jsx`, `Layout.test.jsx`, `usePageEffects.test.jsx`, `contrast.test.js`, `HomePage.test.jsx`).
 
@@ -36,7 +37,7 @@ Setiap perbaikan punya tes yang gagal sebelum perbaikan (`Cart.test.jsx`, `Heade
 
 ## Verifikasi
 
-- `npx vitest run`: 47/47 lulus (sebelumnya 14).
+- `npx vitest run`: 48/48 lulus (sebelumnya 14).
 - `npx oxlint`: 0 temuan. `vite build`: sukses.
 - Walkthrough keyboard di Chromium: Tab pertama = "Langsung ke konten" (terlihat, y=12px), lalu Enter memindahkan fokus ke `<main>`. Selama 80× Tab, fokus tidak pernah masuk ke laci keranjang yang tertutup. Menu HP: fokus pindah ke tombol Tutup, dan Escape mengembalikan fokus ke tombol menu. Dengan "kurangi gerakan", 0 judul tersembunyi.
 
