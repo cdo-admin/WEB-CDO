@@ -628,8 +628,9 @@ h1, h2, h3, h4, h5, h6, .font-luxury-serif {
 #cart-fab:hover{transform:scale(1.07)}#cart-fab.bump{animation:cartbump .5s}@keyframes cartbump{40%{transform:scale(1.25)}}
 #cart-fab .cb{position:absolute;top:-.25rem;right:-.25rem;min-width:1.35rem;height:1.35rem;padding:0 .3rem;border-radius:9999px;background:#0ea5e9;color:#fff;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:Roboto,sans-serif}
 .cart-ov{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:60;display:none}.cart-ov.on{display:block}
-#cart-drawer{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:26rem;background:#fff;z-index:61;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s;box-shadow:-10px 0 30px rgba(2,6,23,.25);font-family:Roboto,sans-serif}
-#cart-drawer.on{transform:none}
+/* Tertutup: disembunyikan penuh (visibility) agar bayangannya tidak muncul di tepi kanan halaman. */
+#cart-drawer{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:26rem;background:#fff;z-index:61;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility 0s linear .3s;font-family:Roboto,sans-serif}
+#cart-drawer.on{transform:none;visibility:visible;transition:transform .3s;box-shadow:-10px 0 30px rgba(2,6,23,.25)}
 .cart-item{border:1px solid #e2e8f0;border-radius:.25rem;padding:.75rem;background:#f8fafc}
 .cart-qty{display:inline-flex;align-items:center;border:1px solid #cbd5e1;border-radius:.25rem;background:#fff}
 .cart-qty button{width:1.9rem;height:1.9rem;font-size:1rem;color:#0A192F;border:0;background:transparent;cursor:pointer}

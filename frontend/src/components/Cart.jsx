@@ -78,7 +78,7 @@ function CartUi({ drawer, setDrawer, bump }) {
         <i className="fa-solid fa-cart-shopping" /><span className="cb" style={{ display: n ? 'flex' : 'none' }}>{n}</span>
       </button>
       <div className={'cart-ov' + (drawer ? ' on' : '')} onClick={() => setDrawer(false)} />
-      <aside id="cart-drawer" className={drawer ? 'on' : ''} aria-label={t('Keranjang pesanan')}>
+      <aside id="cart-drawer" className={drawer ? 'on' : ''} inert={!drawer} aria-label={t('Keranjang pesanan')}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem 1.25rem', borderBottom: '1px solid #e2e8f0' }}>
           <div>
             <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, color: '#0A192F', fontSize: '1.05rem' }}>{t('Keranjang Pesanan')}</div>
