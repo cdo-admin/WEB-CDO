@@ -69,8 +69,8 @@ export default function ProductsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <Card sig="products.html|Oksigen (O2) Medis"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-44 rounded-sm overflow-hidden mb-4 bg-slate-900 relative">
-                    <CImg src="assets/images/produk dan layanan/gambar oksigen medis.jpg" alt={t("Oksigen Medis")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative">
+                    <CImg src="assets/images/produk dan layanan/gambar oksigen medis.jpg" alt={t("Oksigen Medis")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex items-center justify-between" />
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Oksigen (O2) Medis</T></h3>
@@ -84,8 +84,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Nitrogen (N2)"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-44 rounded-sm overflow-hidden mb-4 bg-slate-900 relative">
-                    <CImg src="assets/images/produk dan layanan/N2 Produk.jpg" alt={t("Nitrogen Gas")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative">
+                    <CImg src="assets/images/produk dan layanan/N2 Produk.jpg" alt={t("Nitrogen Gas")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex items-center justify-between" />
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Nitrogen (N2)</T></h3>
@@ -99,8 +99,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Argon (Ar)"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-44 rounded-sm overflow-hidden mb-4 bg-slate-900 relative">
-                    <CImg src="assets/images/produk dan layanan/AR Produk.jpg" alt={t("Argon Gas")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative">
+                    <CImg src="assets/images/produk dan layanan/AR Produk.jpg" alt={t("Argon Gas")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex items-center justify-between" />
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Argon (Ar)</T></h3>
@@ -114,8 +114,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Karbon Dioksida (CO2)"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-44 rounded-sm overflow-hidden mb-4 bg-slate-900 relative">
-                    <CImg src="assets/images/produk dan layanan/CO2 Produk.jpg" alt={t("CO2 Gas")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative">
+                    <CImg src="assets/images/produk dan layanan/CO2 Produk.jpg" alt={t("CO2 Gas")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex items-center justify-between" />
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Karbon Dioksida (CO2)</T></h3>
@@ -129,8 +129,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Asetilen (C2H2)"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-44 rounded-sm overflow-hidden mb-4 bg-slate-900 relative">
-                    <CImg src="assets/images/produk dan layanan/Acetylene produk.jpg" alt={t("Asetilen")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative">
+                    <CImg src="assets/images/produk dan layanan/Acetylene produk.jpg" alt={t("Asetilen")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex items-center justify-between" />
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Asetilen (C2H2)</T></h3>
@@ -144,8 +144,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Mixed Gases"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-44 rounded-sm overflow-hidden mb-4 bg-slate-900 relative">
-                    <CImg src="assets/images/produk dan layanan/gambar mixed gases.jpg" alt={t("Mixed Gases")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative">
+                    <CImg src="assets/images/produk dan layanan/gambar mixed gases.jpg" alt={t("Mixed Gases")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex items-center justify-between" />
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Mixed Gases</T></h3>
@@ -159,9 +159,9 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Special Gases"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-44 rounded-sm overflow-hidden mb-4 bg-slate-900 relative">
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative">
                     <div className="absolute inset-0 flex items-center justify-center text-slate-600 text-5xl"><i className="fa-solid fa-flask" /></div>
-                    <CImg src="assets/images/produk dan layanan/gambar special gases.jpg" alt={t("Special Gases")} removeOnError className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <CImg src="assets/images/produk dan layanan/gambar special gases.jpg" alt={t("Special Gases")} removeOnError className="absolute inset-0 w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex items-center justify-between" />
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Special Gases</T></h3>
@@ -173,8 +173,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Amonia (NH3)"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-44 rounded-sm overflow-hidden mb-4 bg-slate-900 relative">
-                    <CImg src="assets/images/produk dan layanan/gambar nh3.jpg" alt={t("Amonia")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative">
+                    <CImg src="assets/images/produk dan layanan/gambar nh3.jpg" alt={t("Amonia")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex items-center justify-between" />
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Amonia (NH3)</T></h3>
@@ -186,8 +186,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|LPG"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-44 rounded-sm overflow-hidden mb-4 bg-slate-900 relative">
-                    <CImg src="assets/images/produk dan layanan/produk lpg.jpg" alt={t("LPG")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative">
+                    <CImg src="assets/images/produk dan layanan/produk lpg.jpg" alt={t("LPG")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex items-center justify-between" />
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>LPG</T></h3>
@@ -201,8 +201,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|VGL"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-44 rounded-sm overflow-hidden mb-4 bg-slate-900 relative">
-                    <CImg src="assets/images/produk dan layanan/showcase vgl.jpg" alt={t("VGL (Vessel Gas Liquid)")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative">
+                    <CImg src="assets/images/produk dan layanan/showcase vgl.jpg" alt={t("VGL (Vessel Gas Liquid)")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="flex items-center justify-between" />
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>VGL</T></h3>
@@ -310,8 +310,8 @@ export default function ProductsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <Card sig="products.html|Valve Tabung"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200">
-                    <CImg src="assets/images/produk dan layanan/perlengkapan valve.jpg" alt={t("Valve Gas")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100">
+                    <CImg src="assets/images/produk dan layanan/perlengkapan valve.jpg" alt={t("Valve Gas")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Valve Tabung</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -324,8 +324,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Cryogenic Dewars"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200">
-                    <CImg src="assets/images/produk dan layanan/gambar dewars.jpg" alt={t("Cryogenic Dewars")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100">
+                    <CImg src="assets/images/produk dan layanan/gambar dewars.jpg" alt={t("Cryogenic Dewars")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Cryogenic Dewars</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -338,8 +338,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Cryogenic Regulator"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200">
-                    <CImg src="assets/images/produk dan layanan/gambar cryogenic reg.jpg" alt={t("Cryogenic Regulator")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100">
+                    <CImg src="assets/images/produk dan layanan/gambar cryogenic reg.jpg" alt={t("Cryogenic Regulator")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Cryogenic Regulator</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -352,8 +352,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Cylinder (Tabung Gas)"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200">
-                    <CImg src="assets/images/produk dan layanan/gambar cylinder gas.jpg" alt={t("Cylinder Tabung")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100">
+                    <CImg src="assets/images/produk dan layanan/gambar cylinder gas.jpg" alt={t("Cylinder Tabung")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Cylinder (Tabung Gas)</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed"><T>Silinder baja tanpa sambungan, tersedia dalam ukuran 1m³, 2m³, 6m³, 7m³, dan 10m³.</T></p>
@@ -364,8 +364,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Regulator Gas"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200">
-                    <CImg src="assets/images/produk dan layanan/gambar reg gas.jpg" alt={t("Regulator Gas")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100">
+                    <CImg src="assets/images/produk dan layanan/gambar reg gas.jpg" alt={t("Regulator Gas")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Regulator Gas</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed"><T>Regulator presisi untuk gas medis dan gas industri, berbahan kuningan tempa padat.</T></p>
@@ -376,8 +376,8 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Cradle (Rak Tabung)"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200">
-                    <CImg src="assets/images/produk dan layanan/gambar craddle.jpg" alt={t("Cradle Rack")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100">
+                    <CImg src="assets/images/produk dan layanan/gambar craddle.jpg" alt={t("Cradle Rack")} className="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Cradle (Rak Tabung)</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -390,10 +390,10 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Flowmeter Oksigen"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200 relative flex items-center justify-center text-slate-400 text-5xl">
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative flex items-center justify-center text-slate-400 text-5xl">
                     <i className="fa-solid fa-gauge-high" />
                     {" "}
-                    <CImg src="assets/images/produk dan layanan/gambar flowmeter oksigen.jpg" alt={t("Flowmeter Oksigen")} removeOnError className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <CImg src="assets/images/produk dan layanan/gambar flowmeter oksigen.jpg" alt={t("Flowmeter Oksigen")} removeOnError className="absolute inset-0 w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Flowmeter Oksigen</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -406,10 +406,10 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Gas Outlet Panel"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200 relative flex items-center justify-center text-slate-400 text-5xl">
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative flex items-center justify-center text-slate-400 text-5xl">
                     <i className="fa-solid fa-plug" />
                     {" "}
-                    <CImg src="assets/images/produk dan layanan/gambar gas outlet panel.jpg" alt={t("Gas Outlet Panel")} removeOnError className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <CImg src="assets/images/produk dan layanan/gambar gas outlet panel.jpg" alt={t("Gas Outlet Panel")} removeOnError className="absolute inset-0 w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Gas Outlet Panel</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -422,10 +422,10 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Bed Head Panel"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200 relative flex items-center justify-center text-slate-400 text-5xl">
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative flex items-center justify-center text-slate-400 text-5xl">
                     <i className="fa-solid fa-bed-pulse" />
                     {" "}
-                    <CImg src="assets/images/produk dan layanan/gambar bed head panel.jpg" alt={t("Bed Head Panel")} removeOnError className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <CImg src="assets/images/produk dan layanan/gambar bed head panel.jpg" alt={t("Bed Head Panel")} removeOnError className="absolute inset-0 w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Bed Head Panel</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -438,10 +438,10 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Humidifier Bottle"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200 relative flex items-center justify-center text-slate-400 text-5xl">
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative flex items-center justify-center text-slate-400 text-5xl">
                     <i className="fa-solid fa-bottle-droplet" />
                     {" "}
-                    <CImg src="assets/images/produk dan layanan/gambar humidifier bottle.jpg" alt={t("Humidifier Bottle")} removeOnError className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <CImg src="assets/images/produk dan layanan/gambar humidifier bottle.jpg" alt={t("Humidifier Bottle")} removeOnError className="absolute inset-0 w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Humidifier Bottle</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -454,10 +454,10 @@ export default function ProductsPage() {
               </div></Card>
               <Card sig="products.html|Alarm Gas Medis"><div className="luxury-image-card bg-slate-50 border border-slate-200 rounded-sm p-6 flex flex-col justify-between shadow-sm hover:border-sky-500 transition-all group">
                 <div>
-                  <div className="h-40 rounded-sm overflow-hidden mb-4 bg-slate-200 relative flex items-center justify-center text-slate-400 text-5xl">
+                  <div className="h-52 rounded-sm overflow-hidden mb-4 bg-white border border-slate-100 relative flex items-center justify-center text-slate-400 text-5xl">
                     <i className="fa-solid fa-bell" />
                     {" "}
-                    <CImg src="assets/images/produk dan layanan/gambar alarm gas medis.jpg" alt={t("Alarm Gas Medis")} removeOnError className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <CImg src="assets/images/produk dan layanan/gambar alarm gas medis.jpg" alt={t("Alarm Gas Medis")} removeOnError className="absolute inset-0 w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <h3 className="font-luxury-serif text-xl font-bold text-navy-900 mt-2"><T>Alarm Gas Medis</T></h3>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
