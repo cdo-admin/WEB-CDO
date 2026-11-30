@@ -15,6 +15,7 @@ const DICT = {
  "Ajukan Penawaran (RFQ)": "Request a Quote (RFQ)",
  "Tutup": "Close",
  "Navigasi utama": "Main navigation",
+ "Langsung ke konten": "Skip to content",
  "PRODUK GAS (INDUSTRIAL & MEDICAL)": "GAS PRODUCTS (INDUSTRIAL & MEDICAL)",
  "LAYANAN PROFESIONAL (SERVICES)": "PROFESSIONAL SERVICES",
  "PERLENGKAPAN GAS (EQUIPMENT)": "GAS EQUIPMENT",

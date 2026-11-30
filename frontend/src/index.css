@@ -63,6 +63,28 @@ body {
   white-space: nowrap;
 }
 
+/* Aksesibilitas: cincin fokus keyboard yang konsisten (WCAG 2.4.7) & link lompat ke konten (2.4.1) */
+:where(a, button, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid #0275b3;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: #081326;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus { transform: none; }
+
 /* Typography Enhancements */
 h1, h2, h3, h4, h5, h6, .font-luxury-serif {
   font-family: var(--font-heading);
