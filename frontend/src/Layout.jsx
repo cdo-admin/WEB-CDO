@@ -38,8 +38,9 @@ export default function Layout({ meta, children }) {
 
   return (
     <>
+      <a href="#konten" className="skip-link">{t('Langsung ke konten')}</a>
       <Header />
-      {children}
+      <main id="konten" tabIndex={-1} className="outline-none">{children}</main>
       <Footer />
     </>
   );

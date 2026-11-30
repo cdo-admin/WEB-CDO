@@ -168,10 +168,10 @@ export default function OrderBuilder() {
             </tbody>
           </table>
           {!items.length && (
-            <div id="order-table-empty" className="py-8 px-4 text-center text-slate-400 space-y-2">
+            <div id="order-table-empty" className="py-8 px-4 text-center text-slate-500 space-y-2">
               <i className="fa-solid fa-cart-flatbed text-3xl text-slate-300" />
               <p className="text-xs font-medium"><T>Belum ada item pesanan yang dimasukkan.</T></p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-500">
                 <TH k={'Pilih komoditas di atas lalu klik tombol "Tambah Item" atau gunakan preset cepat.'}><T>Pilih komoditas di atas lalu klik tombol</T>{' '}<strong><T>"Tambah Item"</T></strong>{' '}<T>atau gunakan preset cepat.</T></TH>
               </p>
             </div>

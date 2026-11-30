@@ -116,14 +116,14 @@ export default function Footer() {
             </div>
           </div></Card>
         </div>
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <div><T>© 2026 PT. Candi Oxygen. Seluruh Hak Cipta Dilindungi Undang-Undang.</T></div>
           <div className="flex items-center space-x-6 text-[11px]">
-            <CLink href="#" className="hover:text-slate-400 transition-colors"><T>Kebijakan Privasi</T></CLink>
+            <CLink href="#" className="hover:text-white transition-colors"><T>Kebijakan Privasi</T></CLink>
             {" "}
-            <CLink href="#" className="hover:text-slate-400 transition-colors"><T>Ketentuan Layanan</T></CLink>
+            <CLink href="#" className="hover:text-white transition-colors"><T>Ketentuan Layanan</T></CLink>
             {" "}
-            <CLink href="#" className="hover:text-slate-400 transition-colors"><T>{"Sertifikasi & K3"}</T></CLink>
+            <CLink href="#" className="hover:text-white transition-colors"><T>{"Sertifikasi & K3"}</T></CLink>
           </div>
         </div>
       </div>

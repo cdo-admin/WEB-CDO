@@ -78,7 +78,7 @@ function CartUi({ drawer, setDrawer, bump }) {
         <i className="fa-solid fa-cart-shopping" /><span className="cb" style={{ display: n ? 'flex' : 'none' }}>{n}</span>
       </button>
       <div className={'cart-ov' + (drawer ? ' on' : '')} onClick={() => setDrawer(false)} />
-      <aside id="cart-drawer" className={drawer ? 'on' : ''} aria-label={t('Keranjang pesanan')}>
+      <aside id="cart-drawer" className={drawer ? 'on' : ''} inert={!drawer} aria-label={t('Keranjang pesanan')}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem 1.25rem', borderBottom: '1px solid #e2e8f0' }}>
           <div>
             <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, color: '#0A192F', fontSize: '1.05rem' }}>{t('Keranjang Pesanan')}</div>
@@ -136,8 +136,9 @@ function ModalShell({ p, onClose, children }) {
     <div id="spec-modal" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="sm-box">
         <div style={{ position: 'relative' }}>
-          {p.img && <div style={{ height: '9rem', background: '#0F172A', overflow: 'hidden' }}><img src={assetUrl(p.img)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.9 }} /></div>}
-          <button type="button" aria-label={t('Tutup')} onClick={onClose} style={{ position: 'absolute', top: '.5rem', right: '.6rem', width: '2.1rem', height: '2.1rem', borderRadius: 9999, border: 0, background: 'rgba(255,255,255,.95)', fontSize: '1.3rem', lineHeight: 1, cursor: 'pointer' }}>&times;</button>
+          {/* Foto produk ditampilkan utuh (contain): dulu dipotong ke bingkai lebar 9rem sehingga tabung hanya terlihat bahunya. */}
+          {p.img && <div style={{ height: 'min(16rem, 34vh)', padding: '1rem', background: '#ffffff', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><img src={assetUrl(p.img)} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /></div>}
+          <button type="button" aria-label={t('Tutup')} onClick={onClose} style={{ position: 'absolute', top: '.5rem', right: '.6rem', width: '2.1rem', height: '2.1rem', borderRadius: 9999, border: '1px solid #e2e8f0', background: 'rgba(255,255,255,.95)', boxShadow: '0 2px 6px rgba(2,6,23,.15)', fontSize: '1.3rem', lineHeight: 1, cursor: 'pointer' }}>&times;</button>
         </div>
         <div style={{ padding: '1.25rem' }}>{children}</div>
       </div>
@@ -182,7 +183,7 @@ function OrderModal({ p, onClose, onAdded }) {
 
   return (
     <ModalShell p={p} onClose={onClose}>
-      <div style={{ fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', color: '#0284c7', fontWeight: 700 }}>{t(p.categoryLabel)}</div>
+      <div style={{ fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', color: '#0275b3', fontWeight: 700 }}>{t(p.categoryLabel)}</div>
       <h3 style={{ fontFamily: 'Montserrat,sans-serif', fontSize: '1.25rem', fontWeight: 700, color: '#0A192F', margin: '.2rem 0 1rem' }}>{p.title || p.name}</h3>
       {v && (
         <div style={{ marginTop: '.9rem' }}>
@@ -233,7 +234,7 @@ function InfoModal({ p, onClose, onOrder }) {
   const rows = (d.rows || []).map((r) => [SPEC_LABELS[r[0]] ? SPEC_LABELS[r[0]][en ? 1 : 0] : r[0], en ? r[2] : r[1]]);
   return (
     <ModalShell p={p} onClose={onClose}>
-      <div style={{ fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', color: '#0284c7', fontWeight: 700 }}>{t('Spesifikasi')} • {t(p.categoryLabel)}</div>
+      <div style={{ fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', color: '#0275b3', fontWeight: 700 }}>{t('Spesifikasi')} • {t(p.categoryLabel)}</div>
       <h3 style={{ fontFamily: 'Montserrat,sans-serif', fontSize: '1.25rem', fontWeight: 700, color: '#0A192F', margin: '.2rem 0 .8rem' }}>{p.title || p.name}</h3>
       <div style={{ borderTop: '1px solid #e2e8f0' }}>
         {rows.length ? rows.map((r, i) => (

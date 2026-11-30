@@ -48,7 +48,7 @@ export default function QuotePage() {
                       {" "}<T>{"Informasi Kontak & Entitas Pemohon"}</T>
                     </span>
                     {" "}
-                    <span className="text-[10px] text-slate-400 font-normal uppercase tracking-widest"><T>* Wajib diisi</T></span>
+                    <span className="text-[10px] text-slate-500 font-normal uppercase tracking-widest"><T>* Wajib diisi</T></span>
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
@@ -123,7 +123,7 @@ export default function QuotePage() {
                       {" "}
                       <input type="text" id="quoteLocation" required placeholder={t("Contoh: Sidoarjo / Surabaya / Gresik / Pasuruan / Mojokerto")} className="form-input-luxury" />
                       {" "}
-                      <span className="text-[10px] text-slate-400 mt-1 block"><T>Distribusi armada langsung dari Safe N Lock Blok K Sidoarjo ke seluruh Jawa Timur.</T></span>
+                      <span className="text-[11px] text-slate-500 mt-1 block"><T>Distribusi armada langsung dari Safe N Lock Blok K Sidoarjo ke seluruh Jawa Timur.</T></span>
                     </div>
                     <div>
                       <label className="block font-semibold uppercase tracking-wider text-slate-700 mb-1.5"><T>Frekuensi Kebutuhan / Estimasi Jadwal</T></label>
@@ -154,7 +154,7 @@ export default function QuotePage() {
                     {" "}
                     <i className="fa-solid fa-envelope text-sky-600" />
                   </button>
-                  <div className="flex items-center justify-center gap-4 text-[11px] text-slate-400 text-center mt-3">
+                  <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 text-center mt-3">
                     <span className="flex items-center gap-1.5">
                       <i className="fa-solid fa-shield-halved text-emerald-500" />
                       {" "}<T>Data Terenkripsi Aman</T>
