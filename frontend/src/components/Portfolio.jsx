@@ -107,7 +107,7 @@ export function PortfolioGrid({ children }) {
             </div>
             <div className="p-8 space-y-4">
               {(p.location || p.status) && (
-                <div className="flex items-center justify-between gap-3 text-xs text-slate-400"><span>{pick(p, 'location')}</span><span className="font-mono font-semibold text-right" style={{ color: sc }}>{pick(p, 'status')}</span></div>
+                <div className="flex items-center justify-between gap-3 text-xs text-slate-500"><span>{pick(p, 'location')}</span><span className="font-mono font-semibold text-right" style={{ color: sc }}>{pick(p, 'status')}</span></div>
               )}
               <h3 className="font-luxury-serif text-xl font-bold text-navy-900 group-hover:text-sky-600 transition-colors">{pick(p, 'title')}</h3>
               {p.description && <p className="text-slate-600 text-xs leading-relaxed">{pick(p, 'description')}</p>}

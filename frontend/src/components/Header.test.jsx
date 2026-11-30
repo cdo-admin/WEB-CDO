@@ -49,6 +49,37 @@ describe('menu HP di header', () => {
     expect(document.body.style.overflow).toBe('');
   });
 
+  it('mengumumkan status buka/tutup dan memindahkan fokus ke dalam laci', async () => {
+    const user = userEvent.setup();
+    renderSite(<Header />);
+    const toggle = screen.getByRole('button', { name: 'Menu' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(toggle);
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('dialog', { name: 'Menu' })).toHaveAttribute('aria-modal', 'true');
+    await waitFor(() => expect(within(drawer()).getByRole('button', { name: 'Tutup' })).toHaveFocus());
+  });
+
+  it('tombol Escape menutup laci dan mengembalikan fokus ke tombol menu', async () => {
+    const user = userEvent.setup();
+    renderSite(<Header />);
+    const toggle = screen.getByRole('button', { name: 'Menu' });
+    await user.click(toggle);
+
+    await user.keyboard('{Escape}');
+
+    await waitFor(() => expect(drawer()).toHaveClass('hidden'));
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
+  });
+
+  it('menu desktop berada di landmark navigasi', () => {
+    renderSite(<Header />);
+    expect(screen.getByRole('navigation', { name: 'Navigasi utama' })).toBeInTheDocument();
+  });
+
   it('tombol tutup menutup laci tanpa pindah halaman', async () => {
     const user = userEvent.setup();
     renderSite(<Header />, { route: '/about' });

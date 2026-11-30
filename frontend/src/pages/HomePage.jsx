@@ -20,10 +20,16 @@ export default function HomePage() {
         <div id="rolex-hero-content" className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto space-y-6 transition-all duration-100 ease-out will-change-transform will-change-opacity">
           <span className="block text-xs uppercase tracking-[0.35em] text-sky-300 font-medium font-luxury-sub"><T>PRESISI • KEMURNIAN • KEANDALAN</T></span>
           <h1 className="font-luxury-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.1]"><T>{"Kemurnian Gas Tertinggi untuk Kehidupan & Industri"}</T></h1>
-          <p className="text-sm sm:text-base text-slate-200 max-w-xl mx-auto font-light leading-relaxed">
+          <p className="text-sm sm:text-lg text-slate-100 max-w-xl mx-auto leading-relaxed [text-shadow:0_1px_12px_rgba(4,9,20,0.6)]">
             <T>Memasok gas industri, gas medis, dan instalasi sistem pemipaan gas sejak tahun 1980.</T>
           </p>
-          <div className="pt-4 flex items-center justify-center gap-4">
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <CLink href="quote.html" className="btn-hero-primary group">
+              <span><T>Ajukan Penawaran</T></span>
+              {" "}
+              <i aria-hidden="true" className="fa-solid fa-arrow-right-long text-xs group-hover:translate-x-1 transition-transform" />
+            </CLink>
+            {" "}
             <CLink href="#rolex-vertical-showcase" className="btn-rolex-pill group">
               <span><T>Selanjutnya</T></span>
               {" "}
@@ -101,7 +107,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-7 space-y-6">
-              <div className="flex items-center gap-3" />
+              <span className="block text-xs uppercase tracking-[0.3em] text-sky-600 font-bold"><T>Tentang Kami</T></span>
               <h2 className="scroll-fade-heading font-luxury-serif text-3xl sm:text-4xl lg:text-5xl font-light text-navy-900 leading-tight">
                 <TH k={"Membangun Reputasi & Kepercayaan, Memasok Gas Berkualitas Sejak 1980."}><T>{"Membangun Reputasi & Kepercayaan,"}</T><br />{" "}<span className="font-semibold text-navy-950"><T>Memasok Gas Berkualitas Sejak 1980.</T></span></TH>
               </h2>
@@ -180,10 +186,33 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <section aria-labelledby="home-cta-title" className="relative overflow-hidden bg-navy-950 text-white">
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,_rgba(14,165,233,0.22),_transparent_55%)]" />
+        <div className="relative max-w-7xl mx-auto px-6 sm:px-8 py-16 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="block text-xs uppercase tracking-[0.3em] text-sky-300 font-bold"><T>Siap Melayani Jawa Timur</T></span>
+            <h2 id="home-cta-title" className="font-luxury-serif text-3xl sm:text-4xl font-bold text-white leading-tight"><T>Butuh pasokan gas untuk industri atau fasilitas medis?</T></h2>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl"><T>Ceritakan jenis gas, kemurnian, jumlah tabung, dan jadwal pengiriman yang Anda butuhkan. Tim kami akan menyiapkan penawaran resmi.</T></p>
+          </div>
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end gap-3">
+            <CLink href="quote.html" className="btn-hero-primary group">
+              <span><T>Ajukan Penawaran</T></span>
+              {" "}
+              <i aria-hidden="true" className="fa-solid fa-arrow-right-long text-xs group-hover:translate-x-1 transition-transform" />
+            </CLink>
+            {" "}
+            <CLink href="https://wa.me/628113739800" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors">
+              <i aria-hidden="true" className="fa-brands fa-whatsapp text-base" />
+              {" "}
+              <span><T>Chat WhatsApp</T></span>
+            </CLink>
+          </div>
+        </div>
+      </section>
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
           <div className="space-y-3">
-            <span className="text-xs uppercase tracking-[0.3em] text-sky-600 font-bold"><T>Fasilitas Kami</T></span>
+            <span className="block text-xs uppercase tracking-[0.3em] text-sky-600 font-bold"><T>Fasilitas Kami</T></span>
             <h2 className="scroll-fade-heading font-luxury-serif text-3xl sm:text-4xl font-light text-navy-900"><T>Lokasi Kami</T></h2>
           </div>
           <CandiMap />

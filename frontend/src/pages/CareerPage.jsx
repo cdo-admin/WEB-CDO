@@ -171,7 +171,7 @@ export default function CareerPage() {
               {" "}
               <input type="url" id="careerPortfolio" required placeholder={t("https://drive.google.com/file/d/... (Pastikan akses diset ke Siapa Saja)")} className="form-input-luxury" />
               {" "}
-              <span className="text-[10px] text-slate-400 mt-1 block"><T>Pastikan link Google Drive dapat dibuka oleh publik / tim rekrutmen kami.</T></span>
+              <span className="text-[11px] text-slate-500 mt-1 block"><T>Pastikan link Google Drive dapat dibuka oleh publik / tim rekrutmen kami.</T></span>
             </div>
             <div>
               <label className="block font-semibold uppercase tracking-wider text-slate-700 mb-1"><T>{"Ringkasan Pengalaman Kerja & Kualifikasi *"}</T></label>

@@ -2,19 +2,33 @@
 // penghitung angka, dan efek hero ala Rolex di Beranda. Dijalankan setelah halaman tampil.
 import { useEffect } from 'react';
 
+/** Pengguna yang mengaktifkan "kurangi gerakan" di perangkatnya (WCAG 2.3.3). */
+export const prefersReducedMotion = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export function usePageEffects(deps = []) {
   useEffect(() => {
     const cleanups = [];
-    if ('IntersectionObserver' in window) {
-      const headings = document.querySelectorAll('.scroll-fade-heading');
-      const ho = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('heading-in-view', e.isIntersecting)), { threshold: 0.15, rootMargin: '-20px 0px -20px 0px' });
+    const headings = document.querySelectorAll('.scroll-fade-heading');
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+      // tanpa animasi: semua konten langsung tampil, angka langsung di nilai akhirnya
+      headings.forEach((h) => h.classList.add('heading-in-view'));
+      document.querySelectorAll('.counter-val').forEach((el) => {
+        const v = parseFloat(el.getAttribute('data-target'));
+        if (!Number.isNaN(v)) el.textContent = el.getAttribute('data-decimal') === 'true' ? v.toFixed(3) : v.toLocaleString();
+      });
+    } else {
+      // Muncul sekali saja: konten yang sudah tampil tidak disembunyikan lagi saat digulir keluar layar.
+      const ho = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('heading-in-view'); ho.unobserve(e.target);
+      }), { threshold: 0.15, rootMargin: '-20px 0px -20px 0px' });
       headings.forEach((h) => ho.observe(h));
       cleanups.push(() => ho.disconnect());
 
       const rv = new IntersectionObserver((es) => es.forEach((e) => {
-        const on = e.isIntersecting;
-        e.target.classList.toggle('opacity-100', on); e.target.classList.toggle('translate-y-0', on);
-        e.target.classList.toggle('opacity-0', !on); e.target.classList.toggle('translate-y-8', !on);
+        if (!e.isIntersecting) return;
+        e.target.classList.add('opacity-100', 'translate-y-0'); e.target.classList.remove('opacity-0', 'translate-y-8');
+        rv.unobserve(e.target);
       }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
       document.querySelectorAll('.reveal-on-scroll:not([data-cms-clone])').forEach((el) => {
         el.classList.add('transition-all', 'duration-800', 'ease-out', 'opacity-0', 'translate-y-8');
@@ -45,7 +59,10 @@ export function useHeroScroll() {
   useEffect(() => {
     const img = document.getElementById('rolex-hero-img'), ov = document.getElementById('rolex-hero-overlay');
     const content = document.getElementById('rolex-hero-content'), show = document.getElementById('rolex-vertical-showcase');
-    if (!img) return undefined;
+    if (!img || prefersReducedMotion()) {
+      if (show) { show.classList.remove('opacity-0', 'translate-y-12'); show.classList.add('opacity-100'); }
+      return undefined;
+    }
     const on = () => {
       const y = window.scrollY, p = Math.min(Math.max(y / Math.max(window.innerHeight * 0.7, 500), 0), 1);
       img.style.filter = `blur(${(p * 14).toFixed(1)}px)`;
