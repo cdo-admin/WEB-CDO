@@ -1,10 +1,10 @@
 /*
- * Mesin dua bahasa (ID <-> EN). Halaman ditulis dalam bahasa Indonesia; mode English mencari
- * terjemahan teks Indonesia di kamus (dictionary.js), sama seperti assets/js/i18n.js versi lama.
+ * Mesin tiga bahasa (ID / EN / 中文). Halaman ditulis dalam bahasa Indonesia; mode English dan 中文 mencari
+ * terjemahan teks Indonesia di kamus (dictionary.js / dictionary.zh.js), sama seperti assets/js/i18n.js versi lama.
  * Pilihan bahasa disimpan di localStorage.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { I18nCtx, makeLookup, norm, strip } from './i18n.js';
+import { HTML_LANG, I18nCtx, isLang, makeLookup, norm, pickLocalized, strip } from './i18n.js';
 
 
 const STORE_KEY = 'candiLang';
@@ -13,18 +13,18 @@ function saved() {
   try {
     let v = localStorage.getItem(STORE_KEY);
     for (let i = 0; !v && i < LEGACY_KEYS.length; i++) v = localStorage.getItem(LEGACY_KEYS[i]);
-    return v === 'en' ? 'en' : 'id';
+    return isLang(v) ? v : 'id';
   } catch { return 'id'; }
 }
 
 export function I18nProvider({ children, forceLang }) {
   const [lang, setLangState] = useState(() => forceLang || saved());
   const [extra, setExtra] = useState({});
-  const lookup = useMemo(() => makeLookup(extra), [extra]);
   const effective = forceLang || lang;
+  const lookup = useMemo(() => makeLookup(extra, effective), [extra, effective]);
 
   const setLanguage = useCallback((l) => {
-    const v = l === 'en' ? 'en' : 'id';
+    const v = isLang(l) ? l : 'id';
     setLangState(v);
     try { localStorage.setItem(STORE_KEY, v); } catch { /* ignore */ }
   }, []);
@@ -32,13 +32,16 @@ export function I18nProvider({ children, forceLang }) {
   /** Terjemahkan teks biasa (tanpa HTML). Bahasa Indonesia: teks apa adanya. */
   const t = useCallback((s) => {
     if (s == null) return s;
-    if (effective !== 'en') return s;
+    if (effective === 'id') return s;
     const v = lookup(norm(s));
     return v === null ? s : strip(v);
   }, [effective, lookup]);
 
   /** Seperti t(), tetapi mengembalikan HTML bila terjemahan berisi tag (<em> dsb), atau null. */
-  const tHtml = useCallback((s) => (effective === 'en' ? lookup(norm(s)) : null), [effective, lookup]);
+  const tHtml = useCallback((s) => (effective === 'id' ? null : lookup(norm(s))), [effective, lookup]);
+
+  /** Teks konten admin yang punya versi Indonesia + English (lihat pickLocalized). */
+  const pick = useCallback((id, en) => pickLocalized(effective, lookup, id, en), [effective, lookup]);
 
   const registerExtra = useCallback((map) => {
     setExtra((prev) => {
@@ -52,8 +55,8 @@ export function I18nProvider({ children, forceLang }) {
     });
   }, []);
 
-  useEffect(() => { document.documentElement.setAttribute('lang', effective); }, [effective]);
+  useEffect(() => { document.documentElement.setAttribute('lang', HTML_LANG[effective] || effective); }, [effective]);
 
-  const value = useMemo(() => ({ lang: effective, setLanguage, t, tHtml, lookup, registerExtra }), [effective, setLanguage, t, tHtml, lookup, registerExtra]);
+  const value = useMemo(() => ({ lang: effective, setLanguage, t, tHtml, pick, lookup, registerExtra }), [effective, setLanguage, t, tHtml, pick, lookup, registerExtra]);
   return <I18nCtx.Provider value={value}>{children}</I18nCtx.Provider>;
 }

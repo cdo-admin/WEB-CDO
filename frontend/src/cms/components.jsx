@@ -28,7 +28,7 @@ export function T({ children }) {
 export function TH({ k, children }) {
   const { edit } = useCms();
   const { lang, lookup } = useI18n();
-  if (lang === 'en' && !edit) {
+  if (lang !== 'id' && !edit) {
     const html = lookup(norm(k));
     if (html) return <span dangerouslySetInnerHTML={{ __html: html }} />;
   }

@@ -3,22 +3,22 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
-import { useI18n } from '../i18n/i18n.js';
+import { DATE_LOCALE, useI18n } from '../i18n/i18n.js';
 import { assetUrl } from '../lib/pages.js';
 
 const photosOf = (it) => { const a = [it.image_url].concat(Array.isArray(it.photos) ? it.photos : []).filter(Boolean); return a.filter((u, i) => a.indexOf(u) === i); };
 
 export default function ActivityGallery() {
-  const { t, lang } = useI18n();
+  const { t, lang, pick: pickText } = useI18n();
   const [items, setItems] = useState(null);
   const [cur, setCur] = useState(null); // [index, foto]
   useEffect(() => { api('/gallery').then((r) => setItems(r || []), () => setItems([])); }, []);
 
-  const pick = (it, k) => { const en = it.en || {}; return lang === 'en' && en[k] && String(en[k]).trim() ? String(en[k]).trim() : (it[k] || ''); };
+  const pick = (it, k) => pickText(it[k], (it.en || {})[k]);
   const fmt = (d) => {
     if (!d) return '';
     const dt = new Date(String(d).slice(0, 10) + 'T00:00:00'); if (isNaN(dt)) return '';
-    try { return dt.toLocaleDateString(lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return String(d); }
+    try { return dt.toLocaleDateString(DATE_LOCALE[lang] || 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return String(d); }
   };
   const step = (n) => setCur((c) => { if (!c) return c; const L = photosOf(items[c[0]]).length; return L < 2 ? c : [c[0], (c[1] + n + L) % L]; });
 

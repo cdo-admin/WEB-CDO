@@ -89,7 +89,7 @@ export default function Dashboard() {
           </div>
           <div className="grid lg:grid-cols-3 gap-4 mb-4">
             <div className="card p-4"><h3 className="font-bold text-sm mb-3">Jenis perangkat</h3><div className="space-y-3"><Bars entries={tally(d.ss, (x) => x.device)} total={d.ss.length} label={(k) => ({ mobile: 'HP', desktop: 'Komputer', tablet: 'Tablet' }[k] || k)} /></div></div>
-            <div className="card p-4"><h3 className="font-bold text-sm mb-3">Bahasa</h3><div className="space-y-3"><Bars entries={tally(d.ss, (x) => x.lang)} total={d.ss.length} label={(k) => ({ id: 'Indonesia', en: 'English' }[k] || k)} /></div></div>
+            <div className="card p-4"><h3 className="font-bold text-sm mb-3">Bahasa</h3><div className="space-y-3"><Bars entries={tally(d.ss, (x) => x.lang)} total={d.ss.length} label={(k) => ({ id: 'Indonesia', en: 'English', zh: 'Mandarin (中文)' }[k] || k)} /></div></div>
             <div className="card p-4"><h3 className="font-bold text-sm mb-3">Jenis sumber</h3><div className="space-y-3"><Bars entries={tally(d.ss, (x) => x.medium)} total={d.ss.length} label={(k) => ({ social: 'Media sosial', search: 'Mesin pencari', direct: 'Langsung', messaging: 'Aplikasi chat', referral: 'Website lain', email: 'Email', offline: 'Offline (brosur/QR)', campaign: 'Kampanye' }[k] || k)} /></div></div>
           </div>
           <div className="card p-4 overflow-x-auto"><h3 className="font-bold text-sm mb-3">Kunjungan terbaru</h3>

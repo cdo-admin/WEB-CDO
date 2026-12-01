@@ -835,7 +835,22 @@ const DICT = {
  "Amonia (NH3)": "Ammonia (NH3)",
  "Hidrogen (H2)": "Hydrogen (H2)",
  "Pilih jenis terlebih dahulu sebelum menambahkan item.": "Please select a type before adding the item.",
- "Special Gases (Hidrogen)": "Special Gases (Hydrogen)"
+ "Special Gases (Hidrogen)": "Special Gases (Hydrogen)",
+ "Klik Pesan pada produk atau layanan, atur spesifikasinya, lalu masukkan ke keranjang.": "Click Order on a product or service, set its specification, then add it to the cart.",
+ "Rekam Jejak & Tonggak Pencapaian": "Track Record & Milestones",
+ "Visi & Misi Kami": "Our Vision & Mission",
+ "Visi Perusahaan": "Company Vision",
+ "Misi Perusahaan": "Company Mission",
+ "Fasilitas: Filling Station": "Facility: Filling Station",
+ "Peta lokasi PT. Candi Oxygen di Jawa Timur": "PT. Candi Oxygen location map in East Java",
+ "Galeri Kegiatan PT Candi Oxygen": "PT Candi Oxygen Activity Gallery",
+ "Penilaian 1 sampai 5 bintang": "Rating from 1 to 5 stars",
+ "1 bintang": "1 star",
+ "2 bintang": "2 stars",
+ "3 bintang": "3 stars",
+ "4 bintang": "4 stars",
+ "5 bintang": "5 stars",
+ "Amonia": "Ammonia"
 };
 
 export default DICT;

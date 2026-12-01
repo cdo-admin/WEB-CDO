@@ -9,6 +9,7 @@ import { usePageFile } from '../cms/cms.js';
 import { useToast } from './toastContext.js';
 import { useQuoteConfig, pair, isCustom, compose, specGroups } from '../data/useQuoteConfig.js';
 import { SPEC_LABELS } from '../data/productSpecs.js';
+import { SPEC_ZH } from '../data/productSpecs.zh.js';
 import { CART_KEY, CartCtx, loadCart, useCart, specFor } from './cartContext.js';
 import { assetUrl } from '../lib/pages.js';
 
@@ -229,9 +230,10 @@ export function SpecOptions({ groups }) {
 
 function InfoModal({ p, onClose, onOrder }) {
   const { t, lang } = useI18n();
-  const en = lang === 'en';
+  // [teks Indonesia, teks English] -> teks untuk bahasa aktif; 中文 dari SPEC_ZH, cadangan English
+  const loc = (id, en) => (lang === 'id' ? id : lang === 'zh' ? SPEC_ZH[id] || en : en);
   const d = specFor(p.idTitle) || { rows: [] };
-  const rows = (d.rows || []).map((r) => [SPEC_LABELS[r[0]] ? SPEC_LABELS[r[0]][en ? 1 : 0] : r[0], en ? r[2] : r[1]]);
+  const rows = (d.rows || []).map((r) => [SPEC_LABELS[r[0]] ? loc(...SPEC_LABELS[r[0]]) : r[0], loc(r[1], r[2])]);
   return (
     <ModalShell p={p} onClose={onClose}>
       <div style={{ fontSize: '.65rem', letterSpacing: '.2em', textTransform: 'uppercase', color: '#0275b3', fontWeight: 700 }}>{t('Spesifikasi')} • {t(p.categoryLabel)}</div>
@@ -248,11 +250,11 @@ function InfoModal({ p, onClose, onOrder }) {
         <div style={{ marginTop: '1rem' }}>
           <label>{t('Aplikasi')}</label>
           <ul style={{ margin: '.2rem 0 0 1.1rem', padding: 0, listStyle: 'disc', fontSize: '.8rem', color: '#334155', lineHeight: 1.6 }}>
-            {(d.uses[en ? 'en' : 'id'] || d.uses.id).map((u, i) => <li key={i}>{u}</li>)}
+            {d.uses.id.map((u, i) => <li key={i}>{loc(u, (d.uses.en || [])[i] || u)}</li>)}
           </ul>
         </div>
       )}
-      {d.note && <p style={{ marginTop: '.9rem', fontSize: '.72rem', color: '#64748b', fontStyle: 'italic' }}>{d.note[en ? 'en' : 'id']}</p>}
+      {d.note && <p style={{ marginTop: '.9rem', fontSize: '.72rem', color: '#64748b', fontStyle: 'italic' }}>{loc(d.note.id, d.note.en)}</p>}
       <button type="button" className="cart-btn" style={{ marginTop: '1.2rem' }} onClick={onOrder}><i className="fa-solid fa-cart-plus" /> {t('Pesan Produk Ini')}</button>
       <button type="button" className="cart-btn ghost" style={{ marginTop: '.6rem' }} onClick={onClose}>{t('Tutup')}</button>
     </ModalShell>

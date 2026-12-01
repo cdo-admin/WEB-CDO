@@ -2,23 +2,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { T, CImg, CLink } from '../cms/components.jsx';
 import { usePageFile } from '../cms/cms.js';
-import { useI18n } from '../i18n/i18n.js';
+import { HTML_LANG, LANGS, useI18n } from '../i18n/i18n.js';
 import HeaderSearch from './HeaderSearch.jsx';
 
 const NAV = [
   ['index.html', 'BERANDA', 'Beranda'], ['about.html', 'TENTANG KAMI', 'Tentang Kami'], ['products.html', 'PRODUK & LAYANAN', 'Produk & Layanan'],
   ['portfolio.html', 'PORTOFOLIO', 'Portofolio'], ['gallery.html', 'GALERI', 'Galeri'], ['career.html', 'KARIR', 'Karir'], ['contact.html', 'KONTAK & LOKASI', 'Kontak & Lokasi'],
 ];
+// Nama tiap bahasa ditulis dalam bahasanya sendiri agar mudah dikenali pembacanya.
+const LANG_LABEL = { id: 'ID', en: 'EN', zh: '中文' };
+const LANG_TITLE = { id: 'Bahasa Indonesia', en: 'English', zh: '中文（简体）' };
 const SOLID = 'bg-white/95 backdrop-blur-md shadow-luxury-sm border-b border-slate-200/90';
 
 function LangSwitch({ className = '' }) {
   const { lang, setLanguage, t } = useI18n();
   return (
     <div className={'lang-switcher-pill ' + className} title={t('Pilih Bahasa / Choose Language')}>
-      {['id', 'en'].map((l) => (
+      {LANGS.map((l) => (
         <button key={l} type="button" className={'lang-btn' + (lang === l ? ' active' : '')} data-lang={l} aria-pressed={lang === l}
-          title={l === 'id' ? t('Bahasa Indonesia') : t('English')} onClick={() => setLanguage(l)}>
-          <span>{l.toUpperCase()}</span>
+          title={LANG_TITLE[l]} lang={HTML_LANG[l]} onClick={() => setLanguage(l)}>
+          <span>{LANG_LABEL[l]}</span>
         </button>
       ))}
     </div>
