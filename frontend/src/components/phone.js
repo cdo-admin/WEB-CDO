@@ -61,6 +61,7 @@ export function parsePhone(raw, isoSel) {
 export const TXT = {
   id: { only: 'Hanya angka yang bisa diisi di kolom nomor telepon.', bad: (n, iso) => 'Nomor telepon tidak valid untuk ' + n + '.' + (iso === 'ID' ? ' Contoh: 0812 3456 7890' : ' Periksa kembali jumlah digitnya.'), ph: (iso) => (iso === 'ID' ? '0812 3456 7890' : 'Nomor telepon') },
   en: { only: 'Only digits are allowed in the phone number field.', bad: (n, iso) => 'This phone number is not valid for ' + n + '.' + (iso === 'ID' ? ' Example: 0812 3456 7890' : ' Please check the number of digits.'), ph: (iso) => (iso === 'ID' ? '0812 3456 7890' : 'Phone number') },
+  zh: { only: '电话号码栏只能填写数字。', bad: (n, iso) => '该电话号码对' + n + '无效。' + (iso === 'ID' ? '示例：0812 3456 7890' : '请检查号码位数。'), ph: (iso) => (iso === 'ID' ? '0812 3456 7890' : '电话号码') },
 };
 
 export const registry = new Set();

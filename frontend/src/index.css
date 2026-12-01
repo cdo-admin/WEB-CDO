@@ -557,7 +557,7 @@ h1, h2, h3, h4, h5, h6, .font-luxury-serif {
 }
 
 /* ==========================================================================
-   LANGUAGE SWITCHER (ID / EN)
+   LANGUAGE SWITCHER (ID / EN / 中文)
    ========================================================================== */
 .lang-switcher-pill {
   display: inline-flex;
@@ -584,6 +584,7 @@ h1, h2, h3, h4, h5, h6, .font-luxury-serif {
   border: none;
   background: transparent;
   user-select: none;
+  white-space: nowrap; /* "中文" tidak boleh patah jadi dua baris di HP */
 }
 
 .lang-btn:hover {

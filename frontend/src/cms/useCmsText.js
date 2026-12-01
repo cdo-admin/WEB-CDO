@@ -10,8 +10,9 @@ export function useCmsText() {
     const key = norm(orig);
     const ov = pick('text', scope, key);
     const idText = ov && ov.id != null ? ov.id : key;
-    if (!translate || lang !== 'en') return idText;
-    const en = (ov && ov.en) || lookup(norm(idText));
-    return en != null && String(en).indexOf('<') === -1 ? en : idText;
+    if (!translate || lang === 'id') return idText;
+    // English: terjemahan admin lebih dulu. 中文: kamus lebih dulu (admin belum punya kolom 中文), lalu English admin.
+    const out = lang === 'en' ? (ov && ov.en) || lookup(norm(idText)) : lookup(norm(idText)) || (ov && ov.en);
+    return out != null && String(out).indexOf('<') === -1 ? out : idText;
   };
 }
