@@ -10,6 +10,7 @@ import Header from '../components/Header.jsx';
 import { renderSite } from '../test/renderSite.jsx';
 import { mockApi } from '../test/mockApi.js';
 import GalleryPage from '../pages/GalleryPage.jsx';
+import AboutPage from '../pages/AboutPage.jsx';
 import { useCart } from '../components/cartContext.js';
 
 const tags = (s) => (String(s).match(/<\/?[a-z]+/g) || []).join();
@@ -106,5 +107,18 @@ describe('pilihan bahasa 中文', () => {
     const modal = document.getElementById('spec-modal');
     await waitFor(() => expect(within(modal).getByText('化学式')).toBeInTheDocument());
     expect(within(modal).getByText('医院和诊所的呼吸治疗')).toBeInTheDocument();
+  });
+});
+
+describe('bagian Visi & Misi di halaman Tentang Kami', () => {
+  // Regresi: judul bagian Visi & Misi belum ada di kamus sehingga tetap berbahasa Indonesia di mode EN / 中文.
+  it.each([
+    ['zh', ['我们的愿景与使命', '公司愿景', '公司使命']],
+    ['en', ['Our Vision & Mission', 'Company Vision', 'Company Mission']],
+  ])('mode %s menerjemahkan judulnya', (lang, headings) => {
+    localStorage.setItem('candiLang', lang);
+    renderSite(<AboutPage />, { route: '/about' });
+    headings.forEach((name) => expect(screen.getByRole('heading', { name })).toBeInTheDocument());
+    expect(screen.queryByText('Visi Perusahaan')).toBeNull();
   });
 });
