@@ -44,7 +44,8 @@ export function compose(name, variant) {
 /** Kelompok ukuran untuk produk (+ opsi Kustom di akhir). */
 export function specGroups(qc, name, category, variant) {
   const full = compose(name, variant);
-  const g = (qc.PER_PRODUCT[full] || qc.PER_PRODUCT[name] || qc.SPECS[category] || []).slice();
+  // kelompok tanpa isi dibuang: admin boleh mengosongkan daftar ukuran (= hanya Kustom)
+  const g = (qc.PER_PRODUCT[full] || qc.PER_PRODUCT[name] || qc.SPECS[category] || []).filter((x) => x.items && x.items.length);
   g.push({ label: g.length ? 'Spesifikasi Khusus' : '', items: [[CUSTOM_SPEC[0], CUSTOM_SPEC[1]]] });
   return g;
 }

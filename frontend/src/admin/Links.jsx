@@ -1,6 +1,6 @@
 // Link Pelacak: link berparameter utm_source agar menu Statistik tahu persis asal pengunjung.
 import { useState } from 'react';
-import { PAGE_ROUTES, PAGE_LABELS } from '../lib/pages.js';
+import { PAGE_LABELS, pageHref } from '../lib/pages.js';
 import { useAdminToast } from './adminLib.js';
 
 const LK_SRC = [
@@ -26,7 +26,7 @@ export default function Links() {
   const [camp, setCamp] = useState('');
   const [copied, setCopied] = useState(-1);
   const url = (s) => {
-    let u = window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, '') + PAGE_ROUTES[page] + '?utm_source=' + encodeURIComponent(s[0]) + '&utm_medium=' + s[1];
+    let u = window.location.origin + pageHref(page, '?utm_source=') + encodeURIComponent(s[0]) + '&utm_medium=' + s[1];
     const c = camp.trim().toLowerCase().replace(/[^a-z0-9-_]+/g, '-'); if (c) u += '&utm_campaign=' + encodeURIComponent(c);
     return u;
   };
