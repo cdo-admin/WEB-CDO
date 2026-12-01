@@ -835,7 +835,8 @@ const DICT = {
  "Amonia (NH3)": "Ammonia (NH3)",
  "Hidrogen (H2)": "Hydrogen (H2)",
  "Pilih jenis terlebih dahulu sebelum menambahkan item.": "Please select a type before adding the item.",
- "Special Gases (Hidrogen)": "Special Gases (Hydrogen)"
+ "Special Gases (Hidrogen)": "Special Gases (Hydrogen)",
+ "Klik Pesan pada produk atau layanan, atur spesifikasinya, lalu masukkan ke keranjang.": "Click Order on a product or service, set its specification, then add it to the cart."
 };
 
 export default DICT;
