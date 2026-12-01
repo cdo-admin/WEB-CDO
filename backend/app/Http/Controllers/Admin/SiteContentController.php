@@ -16,7 +16,7 @@ class SiteContentController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $q = SiteContent::query()->select(['kind', 'key', 'scope', 'value_id', 'value_en', 'position', 'updated_at']);
+        $q = SiteContent::query()->select(['kind', 'key', 'scope', 'value_id', 'value_en', 'value_zh', 'position', 'updated_at']);
         foreach (['kind', 'key', 'scope'] as $f) {
             if ($request->has($f)) {
                 $q->where($f, (string) $request->query($f, ''));
@@ -36,6 +36,7 @@ class SiteContentController extends Controller
             'rows.*.scope' => 'nullable|string|max:64',
             'rows.*.value_id' => 'nullable|string',
             'rows.*.value_en' => 'nullable|string',
+            'rows.*.value_zh' => 'nullable|string',
             'rows.*.position' => 'nullable|integer',
         ]);
 
@@ -45,6 +46,10 @@ class SiteContentController extends Controller
             }
             $scope = (string) ($r['scope'] ?? '');
             $values = ['kind' => $r['kind'], 'key' => $r['key'], 'scope' => $scope, 'value_id' => $r['value_id'] ?? null, 'value_en' => $r['value_en'] ?? null];
+            // value_zh hanya ditimpa bila dikirim, supaya panel admin versi lama (tanpa kolom 中文) tidak menghapusnya.
+            if (array_key_exists('value_zh', $r)) {
+                $values['value_zh'] = $r['value_zh'];
+            }
             if (array_key_exists('position', $r)) {
                 $values['position'] = (int) $r['position'];
             }

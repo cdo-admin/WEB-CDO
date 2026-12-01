@@ -1,7 +1,7 @@
 // Lowongan Karir: tambah, ubah, sembunyikan, urutkan, atau hapus lowongan di halaman Karir.
 import { useEffect, useState } from 'react';
-import { Modal, RowActions, StatusChip } from './common.jsx';
-import { getConfig, setConfig, useAdminToast, useFail } from './adminLib.js';
+import { Modal, RowActions, StatusChip, TranslationBox } from './common.jsx';
+import { getConfig, setConfig, trimFields, useAdminToast, useFail } from './adminLib.js';
 import { useItems } from './useItems.js';
 import { JOB_COLORS } from './jobColors.js';
 
@@ -16,17 +16,16 @@ const SEED_JOBS = [
     description: 'Melakukan penyambungan brazing pipa tembaga medis RS, instalasi manifold gas sentral industri, serta prosedur pembersihan pipa (purging) dengan gas Nitrogen bertekanan tinggi.',
     detail1: 'Status: Full-Time / Kontrak Proyek', detail2: 'Pengalaman: Min. 1 Tahun di Pemipaan', apply_role: 'Teknisi Gas Piping System & Purging' },
 ];
-const EN_KEYS = [['title', 'Judul (EN)'], ['category', 'Label kategori (EN)'], ['location', 'Lokasi (EN)'], ['description', 'Deskripsi (EN)'], ['detail1', 'Info 1 (EN)'], ['detail2', 'Info 2 (EN)']];
+const JOB_TR = [['title', 'Judul', 0, true], ['category', 'Label kategori'], ['location', 'Lokasi'], ['description', 'Deskripsi', 3, true], ['detail1', 'Info 1'], ['detail2', 'Info 2']];
 
 function JobForm({ job, onClose, onSave }) {
-  const [v, setV] = useState(() => ({ title: '', category: '', color: 'sky', location: '', description: '', detail1: '', detail2: '', apply_role: '', is_active: true, ...(job || {}), en: { ...((job && job.en) || {}) } }));
+  const [v, setV] = useState(() => ({ title: '', category: '', color: 'sky', location: '', description: '', detail1: '', detail2: '', apply_role: '', is_active: true, ...(job || {}), en: { ...((job && job.en) || {}) }, zh: { ...((job && job.zh) || {}) } }));
   const set = (k) => (e) => setV({ ...v, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
-  const setEn = (k) => (e) => setV({ ...v, en: { ...v.en, [k]: e.target.value } });
   const submit = () => {
     if (!v.title.trim()) return;
     const n = (s) => (s || '').trim() || null;
     onSave({ title: v.title.trim(), category: n(v.category), color: v.color, location: n(v.location), description: n(v.description), detail1: n(v.detail1), detail2: n(v.detail2),
-      apply_role: n(v.apply_role), is_active: v.is_active, en: Object.fromEntries(EN_KEYS.map(([k]) => [k, (v.en[k] || '').trim()])) });
+      apply_role: n(v.apply_role), is_active: v.is_active, en: trimFields(JOB_TR, v.en), zh: trimFields(JOB_TR, v.zh) });
   };
   return (
     <Modal title={job ? 'Edit lowongan' : 'Tambah lowongan'} onClose={onClose} onSubmit={submit}>
@@ -42,13 +41,8 @@ function JobForm({ job, onClose, onSave }) {
         <div><label className="lbl">Info 2</label><input className="inp" value={v.detail2 || ''} onChange={set('detail2')} placeholder="Contoh: Pendidikan: SMK/D3 Teknik Mesin" /></div>
       </div>
       <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer"><input type="checkbox" checked={v.is_active} onChange={set('is_active')} /> Tayangkan di website</label>
-      <details className="border border-slate-200 rounded-lg p-3">
-        <summary className="text-xs font-bold text-slate-600 cursor-pointer">Terjemahan Inggris (opsional, tampil saat pengunjung memilih EN)</summary>
-        <div className="grid sm:grid-cols-2 gap-3 mt-3">
-          {EN_KEYS.map(([k, l]) => <div key={k} className={k === 'title' || k === 'description' ? 'sm:col-span-2' : ''}><label className="lbl">{l}</label>
-            {k === 'description' ? <textarea className="inp" rows="3" value={v.en[k] || ''} onChange={setEn(k)} /> : <input className="inp" value={v.en[k] || ''} onChange={setEn(k)} />}</div>)}
-        </div>
-      </details>
+      <TranslationBox lang="en" fields={JOB_TR} value={v.en} onChange={(en) => setV({ ...v, en })} />
+      <TranslationBox lang="zh" fields={JOB_TR} value={v.zh} onChange={(zh) => setV({ ...v, zh })} />
       <details className="border border-slate-200 rounded-lg p-3">
         <summary className="text-xs font-bold text-slate-600 cursor-pointer">Pengaturan lanjutan</summary>
         <div className="mt-3"><label className="lbl">Nama posisi yang tercatat di lamaran</label><input className="inp" value={v.apply_role || ''} onChange={set('apply_role')} placeholder="Kosongkan = sama dengan judul" /></div>

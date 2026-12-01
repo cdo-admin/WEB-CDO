@@ -3,7 +3,7 @@ export default function Help() {
     <>
       <h2 className="text-xl font-bold text-slate-900 mb-4">Bantuan</h2>
       <div className="card p-5 max-w-3xl text-sm space-y-3 leading-relaxed">
-        <p><b>Mengubah teks:</b> Menu <i>Edit Website</i> → pilih halaman → klik teks → ubah kolom Indonesia dan English → Simpan.</p>
+        <p><b>Mengubah teks:</b> Menu <i>Edit Website</i> → pilih halaman → klik teks → ubah kolom Indonesia, English, dan Mandarin (中文) → Simpan. Kolom 中文 boleh kosong: website memakai terjemahan bawaan, lalu English.</p>
         <p><b>Mengganti foto:</b> klik gambar → Unggah gambar. Gunakan foto JPG/PNG/WebP di bawah 2 MB agar website tetap cepat.</p>
         <p><b>Ganti nomor WhatsApp / link sosial media:</b> klik ikon atau tombolnya → ubah kolom Link. Format WhatsApp: <code>https://wa.me/628123456789</code>. Teks nomor yang tampil diubah dengan mengklik tulisannya.</p>
         <p><b>Menambah produk / proyek:</b> klik kartu yang mirip → Duplikat kartu → klik teks dan foto kartu baru untuk mengubahnya. Centang opsi form penawaran agar produk bisa dipesan.</p>

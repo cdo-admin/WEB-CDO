@@ -14,7 +14,7 @@ export default function ActivityGallery() {
   const [cur, setCur] = useState(null); // [index, foto]
   useEffect(() => { api('/gallery').then((r) => setItems(r || []), () => setItems([])); }, []);
 
-  const pick = (it, k) => pickText(it[k], (it.en || {})[k]);
+  const pick = (it, k) => pickText(it[k], (it.en || {})[k], (it.zh || {})[k]);
   const fmt = (d) => {
     if (!d) return '';
     const dt = new Date(String(d).slice(0, 10) + 'T00:00:00'); if (isNaN(dt)) return '';

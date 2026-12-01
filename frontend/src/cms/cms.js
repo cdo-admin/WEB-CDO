@@ -18,7 +18,7 @@ export function parseRows(rows) {
     if (r.kind !== 'text' && r.kind !== 'img' && r.kind !== 'href') return;
     let tgt = m;
     if (s) { m.scoped[s] = m.scoped[s] || { text: {}, img: {}, href: {} }; tgt = m.scoped[s]; }
-    tgt[r.kind][r.key] = { id: r.value_id, en: r.value_en };
+    tgt[r.kind][r.key] = { id: r.value_id, en: r.value_en, zh: r.value_zh };
   });
   m.clones.sort((a, b) => (a.position || 0) - (b.position || 0));
   return m;

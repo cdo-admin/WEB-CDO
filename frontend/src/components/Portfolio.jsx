@@ -47,7 +47,7 @@ export function PortfolioFilters() {
       {extra.map((f) => (
         <button key={f.key} type="button" data-filter={f.key} onClick={() => setFilter(f.key)}
           className={'portfolio-filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.16em] transition-all ' + (filter === f.key ? ON : OFF)}>
-          {pickText(f.label, f.en)}
+          {pickText(f.label, f.en, f.zh)}
         </button>
       ))}
     </>
@@ -70,7 +70,7 @@ export function PortfolioGrid({ children }) {
   const { pick: pickText } = useI18n();
   const { state, filter, setDetail } = useContext(Ctx);
   const box = useRef(null);
-  const pick = (p, k) => pickText(p[k], (p.en || {})[k]);
+  const pick = (p, k) => pickText(p[k], (p.en || {})[k], (p.zh || {})[k]);
 
   // filter dengan animasi memudar (sama seperti versi lama)
   useEffect(() => {
@@ -126,7 +126,7 @@ export function PortfolioGrid({ children }) {
 function PortfolioDetail({ p, onClose }) {
   const { t, pick: pickText } = useI18n();
   const [zoom, setZoom] = useState(-1);
-  const pick = (k) => (p.fromDom ? p[k] || '' : pickText(p[k], (p.en || {})[k]));
+  const pick = (k) => (p.fromDom ? p[k] || '' : pickText(p[k], (p.en || {})[k], (p.zh || {})[k]));
   const g = (p.gallery || []).filter(Boolean);
   const detail = pick('detail');
 

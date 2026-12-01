@@ -10,6 +10,6 @@ class PortfolioItem extends Model
 
     protected function casts(): array
     {
-        return ['is_active' => 'boolean', 'sort_order' => 'integer', 'en' => 'array', 'gallery' => 'array'];
+        return ['is_active' => 'boolean', 'sort_order' => 'integer', 'en' => 'array', 'zh' => 'array', 'gallery' => 'array'];
     }
 }

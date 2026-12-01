@@ -8,9 +8,11 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../lib/api.js';
 import { CmsCtx, EDIT_MODE, parseRows, useCms, usePageFile } from './cms.js';
-import { useI18n, norm } from '../i18n/i18n.js';
+import { useI18n, norm, makeLookup } from '../i18n/i18n.js';
 
 const CACHE_KEY = 'candiCmsCache2';
+// Isi awal kolom 中文 di panel edit: kamus 中文 bawaan, apa pun bahasa yang sedang dipilih di pratinjau.
+const ZH_DICT = makeLookup({}, 'zh');
 
 function readCache() { try { return localStorage.getItem(CACHE_KEY) || ''; } catch { return ''; } }
 
@@ -32,13 +34,18 @@ export function CmsProvider({ children }) {
 
   useEffect(() => { reload().catch(() => {}).finally(() => setReady(true)); }, [reload]);
 
-  // terjemahan English dari admin ikut terdaftar di kamus
+  // terjemahan English & 中文 dari admin ikut terdaftar di kamus
   useEffect(() => {
-    const map = {};
-    const reg = (o) => Object.values(o).forEach((v) => { if (v && v.id != null && v.en) map[norm(v.id)] = v.en; });
+    const maps = { en: {}, zh: {} };
+    const reg = (o) => Object.values(o).forEach((v) => {
+      if (!v || v.id == null) return;
+      if (v.en) maps.en[norm(v.id)] = v.en;
+      if (v.zh) maps.zh[norm(v.id)] = v.zh;
+    });
     reg(model.text);
     Object.values(model.scoped).forEach((s) => reg(s.text));
-    registerExtra(map);
+    registerExtra(maps.en, 'en');
+    registerExtra(maps.zh, 'zh');
   }, [model, registerExtra]);
 
   const pick = useCallback((map, scope, key) => {
@@ -73,7 +80,8 @@ function EditBridge() {
       const ov = pk('text', scope, orig);
       const id = ov && ov.id != null ? ov.id : orig;
       const en = (ov && ov.en) ? ov.en : (lk(norm(id)) || '');
-      return { orig, id, en: String(en).replace(/<[^>]+>/g, '') };
+      const zh = (ov && ov.zh) ? ov.zh : (ZH_DICT(norm(id)) || '');
+      return { orig, id, en: String(en).replace(/<[^>]+>/g, ''), zh: String(zh).replace(/<[^>]+>/g, '') };
     };
     const inspect = (t) => {
       const out = { page: st.current.page, texts: [], img: null, href: null, card: null, scope: '' };

@@ -19,9 +19,9 @@ function saved() {
 
 export function I18nProvider({ children, forceLang }) {
   const [lang, setLangState] = useState(() => forceLang || saved());
-  const [extra, setExtra] = useState({});
+  const [extra, setExtra] = useState({ en: {}, zh: {} });
   const effective = forceLang || lang;
-  const lookup = useMemo(() => makeLookup(extra, effective), [extra, effective]);
+  const lookup = useMemo(() => makeLookup(extra.en, effective, extra.zh), [extra, effective]);
 
   const setLanguage = useCallback((l) => {
     const v = isLang(l) ? l : 'id';
@@ -40,18 +40,19 @@ export function I18nProvider({ children, forceLang }) {
   /** Seperti t(), tetapi mengembalikan HTML bila terjemahan berisi tag (<em> dsb), atau null. */
   const tHtml = useCallback((s) => (effective === 'id' ? null : lookup(norm(s))), [effective, lookup]);
 
-  /** Teks konten admin yang punya versi Indonesia + English (lihat pickLocalized). */
-  const pick = useCallback((id, en) => pickLocalized(effective, lookup, id, en), [effective, lookup]);
+  /** Teks konten admin yang punya versi Indonesia + English + 中文 (lihat pickLocalized). */
+  const pick = useCallback((id, en, zh) => pickLocalized(effective, lookup, id, en, zh), [effective, lookup]);
 
-  const registerExtra = useCallback((map) => {
+  /** Daftarkan terjemahan dari admin: { teks Indonesia: terjemahan } untuk bahasa `to` ('en' | 'zh'). */
+  const registerExtra = useCallback((map, to = 'en') => {
     setExtra((prev) => {
       let changed = false;
-      const next = { ...prev };
+      const next = { ...prev[to] };
       for (const [k, v] of Object.entries(map)) {
         const nk = norm(k), nv = v == null ? '' : String(v).trim();
         if (nk && nv && next[nk] !== nv) { next[nk] = nv; changed = true; }
       }
-      return changed ? next : prev;
+      return changed ? { ...prev, [to]: next } : prev;
     });
   }, []);
 
