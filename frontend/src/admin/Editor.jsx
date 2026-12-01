@@ -1,6 +1,6 @@
 // Edit Website: halaman tampil di iframe (?cms_edit=1). Klik teks / gambar / link / kartu -> ubah di panel kanan.
 import { useEffect, useRef, useState } from 'react';
-import { PAGE_ROUTES } from '../lib/pages.js';
+import { pageHref } from '../lib/pages.js';
 import { upsert, removeContent, listContent, getConfig, setConfig, uploadMedia, useAdminToast, useFail } from './adminLib.js';
 
 const PAGES = [['index.html', 'Beranda'], ['about.html', 'Tentang'], ['products.html', 'Produk'], ['portfolio.html', 'Portofolio'], ['gallery.html', 'Galeri Kegiatan'], ['career.html', 'Karir'], ['contact.html', 'Kontak'], ['quote.html', 'Penawaran']];
@@ -145,7 +145,7 @@ export default function Editor() {
   }, []);
 
   const done = (msg) => { toast(msg); frame.current?.contentWindow?.postMessage({ cms: 'reload' }, window.location.origin); };
-  const src = import.meta.env.BASE_URL.replace(/\/$/, '') + PAGE_ROUTES[page] + '?cms_edit=1';
+  const src = pageHref(page, '?cms_edit=1');
 
   return (
     <>

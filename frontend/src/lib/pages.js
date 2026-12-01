@@ -9,6 +9,14 @@ export const PAGE_ROUTES = {
   'contact.html': '/contact',
   'quote.html': '/quote',
 };
+/**
+ * Alamat halaman website untuk dibuka di browser (iframe editor, link pelacak).
+ * React Router tidak memakai basename, jadi halaman selalu ada di akar domain (/products), walaupun
+ * file build disajikan dari /app/ (BASE_URL). Jangan tambahkan BASE_URL di depannya: /app/products
+ * tidak dikenal router dan dialihkan ke Beranda.
+ */
+export const pageHref = (file, search = '') => (PAGE_ROUTES[file] || '/') + search;
+
 const ROUTE_PAGES = Object.fromEntries(Object.entries(PAGE_ROUTES).map(([f, r]) => [r, f]));
 
 export const PAGE_LABELS = [
