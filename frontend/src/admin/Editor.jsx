@@ -7,7 +7,7 @@ const PAGES = [['index.html', 'Beranda'], ['about.html', 'Tentang'], ['products.
 const QCAT = { gases: 'gas', services: 'service', equipment: 'equipment' };
 
 function TextBox({ t, i, many, onSave, onReset }) {
-  const [id, setId] = useState(t.id), [en, setEn] = useState(t.en);
+  const [id, setId] = useState(t.id), [en, setEn] = useState(t.en), [zh, setZh] = useState(t.zh || '');
   return (
     <div className="space-y-2">
       <div className="lbl">Teks {many ? i + 1 : ''}</div>
@@ -16,8 +16,10 @@ function TextBox({ t, i, many, onSave, onReset }) {
       <textarea className="inp" rows={Math.min(6, Math.max(2, Math.ceil(t.id.length / 38)))} value={id} onChange={(e) => setId(e.target.value)} />
       <label className="lbl !text-slate-500">English</label>
       <textarea className="inp" rows={Math.min(6, Math.max(2, Math.ceil((t.en || t.id).length / 38)))} value={en} placeholder="Terjemahan English" onChange={(e) => setEn(e.target.value)} />
+      <label className="lbl !text-slate-500">Mandarin / 中文</label>
+      <textarea className="inp" rows={Math.min(6, Math.max(2, Math.ceil((t.zh || t.id).length / 38)))} value={zh} placeholder="Terjemahan 中文 (kosong = pakai English)" onChange={(e) => setZh(e.target.value)} />
       <div className="flex gap-2">
-        <button type="button" className="btn btn-primary" onClick={() => onSave(id, en.trim())}><i className="fa-solid fa-check" /> Simpan</button>
+        <button type="button" className="btn btn-primary" onClick={() => onSave(id, en.trim(), zh.trim())}><i className="fa-solid fa-check" /> Simpan</button>
         <button type="button" className="btn btn-ghost" onClick={onReset}>Kembalikan ke asli</button>
       </div>
     </div>
@@ -32,9 +34,9 @@ function Panel({ d, page, done }) {
   const [dup, setDup] = useState(false), [dupQuote, setDupQuote] = useState(false), [dupName, setDupName] = useState('');
   const canQuote = page === 'products.html' && d.card && QCAT[d.card.section];
 
-  const saveText = (t, id, en) => {
+  const saveText = (t, id, en, zh) => {
     if (id !== t.orig && !en && !window.confirm('Kolom English kosong. Versi English akan tampil dengan teks Indonesia. Lanjut simpan?')) return;
-    upsert([{ kind: 'text', key: t.orig, scope, value_id: id, value_en: en || null }]).then(() => done('Teks tersimpan')).catch(fail);
+    upsert([{ kind: 'text', key: t.orig, scope, value_id: id, value_en: en || null, value_zh: zh || null }]).then(() => done('Teks tersimpan')).catch(fail);
   };
   const setImg = (u) => upsert([{ kind: 'img', key: d.img.orig, scope, value_id: u }]).then(() => done('Gambar diganti')).catch(fail);
   const onFile = (e) => {
@@ -57,7 +59,7 @@ function Panel({ d, page, done }) {
       await upsert([{ kind: 'clone', key: d.card.sig, scope: newScope, value_id: '', position: Date.now() }]);
       if (d.card.isClone) { // salin isi kartu sumber
         const rows = (await listContent({ scope: d.card.scope })).filter((x) => ['text', 'img', 'href'].includes(x.kind));
-        if (rows.length) await upsert(rows.map((x) => ({ kind: x.kind, key: x.key, scope: newScope, value_id: x.value_id, value_en: x.value_en })));
+        if (rows.length) await upsert(rows.map((x) => ({ kind: x.kind, key: x.key, scope: newScope, value_id: x.value_id, value_en: x.value_en, value_zh: x.value_zh })));
       }
       if (qName) {
         const cfg = (await getConfig('quote')) || {}; cfg.products = cfg.products || [];
@@ -73,7 +75,7 @@ function Panel({ d, page, done }) {
     <div className="space-y-5">
       {d.scope && <div className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5"><i className="fa-solid fa-clone" /> Bagian dari kartu tambahan. Perubahan hanya berlaku untuk kartu ini.</div>}
       {d.texts.map((t, i) => (
-        <TextBox key={t.orig} t={t} i={i} many={d.texts.length > 1} onSave={(id, en) => saveText(t, id, en)}
+        <TextBox key={t.orig} t={t} i={i} many={d.texts.length > 1} onSave={(id, en, zh) => saveText(t, id, en, zh)}
           onReset={() => removeContent({ kind: 'text', key: t.orig, scope }).then(() => done('Dikembalikan ke asli')).catch(fail)} />
       ))}
       {d.img && (

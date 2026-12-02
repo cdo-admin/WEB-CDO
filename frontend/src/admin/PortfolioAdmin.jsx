@@ -1,22 +1,21 @@
 // Portofolio: proyek di halaman Portofolio + tombol filter tambahan.
 import { useEffect, useState } from 'react';
 import { adminApi } from '../lib/api.js';
-import { Modal, PhotoStrip, RowActions, StatusChip } from './common.jsx';
-import { getConfig, setConfig, uploadMedia, useAdminToast, useFail } from './adminLib.js';
+import { Modal, PhotoStrip, RowActions, StatusChip, TranslationBox } from './common.jsx';
+import { getConfig, setConfig, trimFields, uploadMedia, useAdminToast, useFail } from './adminLib.js';
 import { useItems } from './useItems.js';
 
 const PF_BADGE = { navy: ['#0A192F', 'Biru tua'], sky: ['#0275b3', 'Biru muda'], emerald: ['#047857', 'Hijau'], amber: ['#b45309', 'Oranye'], rose: ['#be123c', 'Merah'], slate: ['#334155', 'Abu-abu'] };
 const PF_TXT = { emerald: ['#047857', 'Hijau'], sky: ['#0275b3', 'Biru'], amber: ['#b45309', 'Oranye'], rose: ['#e11d48', 'Merah'], slate: ['#475569', 'Abu-abu'], navy: ['#0A192F', 'Biru tua'] };
 const PF_CAT = { medis: 'Medis & Rumah Sakit', kriogenik: 'Filling Station & Dewars', industri: 'Industri & Fabrikasi Baja', lainnya: 'Lainnya' };
-const PF_EN = [['title', 'Judul (EN)'], ['badge', 'Label foto (EN)'], ['location', 'Lokasi (EN)'], ['status', 'Status (EN)'], ['description', 'Deskripsi (EN)'], ['detail', 'Penjelasan lengkap (EN)'], ['foot_left', 'Info bawah kiri (EN)'], ['foot_right', 'Info bawah kanan (EN)']];
+const PF_TR = [['title', 'Judul', 0, true], ['badge', 'Label foto'], ['location', 'Lokasi'], ['status', 'Status'], ['description', 'Deskripsi', 3, true], ['detail', 'Penjelasan lengkap', 5, true], ['foot_left', 'Info bawah kiri'], ['foot_right', 'Info bawah kanan']];
 const SEED_PF = [{ category: 'medis', image_url: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80', image_alt: 'Instalasi Gas Medis RS Surabaya - Sidoarjo', badge: 'INSTALASI MEDIS', badge_color: 'navy', location: 'Surabaya & Sidoarjo', status: 'Aktif Beroperasi', status_color: 'emerald', title: 'Pemasangan Gas Piping System & Suplai Oksigen Medis', description: 'Instalasi pipa tembaga seamless degreased, manifold changeover otomatis, serta pengiriman rutin tabung 6 m³ untuk fasilitas rawat inap, ICU, dan instalasi gawat darurat.', foot_left: 'Layanan: Piping & Delivery', foot_right: '100% On-Time', foot_color: 'emerald' }, { category: 'kriogenik', image_url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80', image_alt: 'Modernisasi Stasiun Pengisian Filling Station Safe N Lock Sidoarjo', badge: 'SAFE N LOCK SIDOARJO', badge_color: 'sky', location: 'Kawasan Safe N Lock Blok K', status: 'Stasiun Pengisian Utama', status_color: 'sky', title: 'Filling Station Modern Berstandar K3', description: 'Fasilitas stasiun pengisian otomatis modern milik PT. Candi Oxygen di Sidoarjo yang melayani pengisian O2, N2, Argon, CO2, serta perawatan tabung berstandar K3.', foot_left: 'Fasilitas: Filling Station', foot_right: 'Auto-Vacuum', foot_color: 'sky' }, { category: 'industri', image_url: 'assets/images/produk dan layanan/gambar welding.jpg', image_alt: 'Fabrikasi Baja dan Pengelasan Presisi Gresik & Pasuruan', badge: 'INDUSTRI & GALANGAN', badge_color: 'navy', location: 'Kawasan Industri Gresik & Pasuruan', status: 'Pasokan Kontrak', status_color: 'sky', title: 'Suplai Argon, Mixed Gases & Purging Nitrogen Galangan', description: 'Penyediaan pasokan gas Argon High Purity dan Gas Campuran dalam paket rak cradle silinder 16 tabung serta layanan purging pipelines Nitrogen untuk proyek galangan & pabrik baja.', foot_left: 'Produk: Argon, Mixed, Purging', foot_right: 'Cradle System', foot_color: 'sky' }, { category: 'industri', image_url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80', image_alt: 'Nitrogen Liquid Pembekuan Cepat Makanan Mojokerto', badge: 'FOOD & BEVERAGE', badge_color: 'navy', location: 'Mojokerto & Malang', status: 'Food Grade', status_color: 'emerald', title: 'Penyediaan Liquid Nitrogen & CO2 Pembekuan Makanan', description: 'Pasokan teratur Nitrogen Cair dalam tabung cryogenic dewar serta gas CO2 food grade untuk industri pengemasan makanan beku, minuman berkarbonasi, dan modified atmosphere packaging.', foot_left: 'Format: Cryogenic Dewars', foot_right: 'Higienis & Bersertifikat', foot_color: 'emerald' }, { category: 'medis', image_url: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80', image_alt: 'Pasokan Oksigen Rumah Sakit & Homecare Jawa Timur', badge: 'HOMECARE & KLINIK', badge_color: 'sky', location: 'Jawa Timur Raya', status: 'Respon Tanggap', status_color: 'emerald', title: 'Armada Pengiriman Oksigen Medis Homecare & Regulator', description: 'Layanan cepat tanggap antar tabung oksigen medis 1 m³ dan 6 m³ lengkap dengan regulator medis berstandar, trolley silinder, dan pengujian kebocoran untuk pemulihan pasien di rumah.', foot_left: 'Layanan: Homecare Delivery', foot_right: 'Siap Kirim', foot_color: 'emerald' }, { category: 'kriogenik', image_url: 'assets/images/produk dan layanan/purging pipeline layanan.jpg', image_alt: 'Purging Pipelines with Nitrogen di Pabrik Petrokimia', badge: 'PURGING PIPELINE', badge_color: 'navy', location: 'Zona Industri Petrokimia', status: 'Sertifikasi Migas/K3', status_color: 'sky', title: 'Pembersihan & Inerting Jaringan Pipa dengan Nitrogen Kering', description: 'Jasa pengurasan pipa (purging) menggunakan gas Nitrogen bertekanan tinggi untuk menghilangkan uap hidrokarbon, kelembaban, dan oksigen sebelum proses re-commissioning pabrik kimia.', foot_left: 'Teknologi: High Pressure N2', foot_right: 'Zero Spark Risk', foot_color: 'sky' }];
 
 function PfForm({ p, cats, onClose, onSave }) {
   const toast = useAdminToast(), fail = useFail();
-  const [v, setV] = useState(() => ({ title: '', category: 'industri', badge: '', badge_color: 'navy', location: '', status: '', status_color: 'emerald', description: '', foot_left: '', foot_right: '', foot_color: 'emerald', image_url: '', detail: '', is_active: true, ...(p || {}), en: { ...((p && p.en) || {}) }, gallery: ((p && p.gallery) || []).slice() }));
+  const [v, setV] = useState(() => ({ title: '', category: 'industri', badge: '', badge_color: 'navy', location: '', status: '', status_color: 'emerald', description: '', foot_left: '', foot_right: '', foot_color: 'emerald', image_url: '', detail: '', is_active: true, ...(p || {}), en: { ...((p && p.en) || {}) }, zh: { ...((p && p.zh) || {}) }, gallery: ((p && p.gallery) || []).slice() }));
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setV({ ...v, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
-  const setEn = (k) => (e) => setV({ ...v, en: { ...v.en, [k]: e.target.value } });
   const opts = cats.some((o) => o[0] === v.category) ? cats : cats.slice(0, -1).concat([[v.category, v.category], cats[cats.length - 1]]);
   const upCover = (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; setBusy(true); toast('Mengunggah foto…'); uploadMedia(f, 1400).then((u) => { setV((x) => ({ ...x, image_url: u })); toast('Foto terunggah'); }).catch(fail).finally(() => setBusy(false)); };
   const upGal = async (e) => {
@@ -29,7 +28,7 @@ function PfForm({ p, cats, onClose, onSave }) {
     const n = (s) => (s || '').trim() || null;
     onSave({ title: v.title.trim(), category: v.category, badge: n(v.badge), badge_color: v.badge_color, location: n(v.location), status: n(v.status), status_color: v.status_color,
       description: n(v.description), foot_left: n(v.foot_left), foot_right: n(v.foot_right), foot_color: v.foot_color, image_url: n(v.image_url), image_alt: v.title.trim(),
-      detail: n(v.detail), gallery: v.gallery.slice(), is_active: v.is_active, en: Object.fromEntries(PF_EN.map(([k]) => [k, (v.en[k] || '').trim()])) });
+      detail: n(v.detail), gallery: v.gallery.slice(), is_active: v.is_active, en: trimFields(PF_TR, v.en), zh: trimFields(PF_TR, v.zh) });
   };
   const color = (k, map) => <select className="inp" value={v[k]} onChange={set(k)}>{Object.entries(map).map(([c, x]) => <option key={c} value={c}>{x[1]}</option>)}</select>;
   return (
@@ -62,13 +61,8 @@ function PfForm({ p, cats, onClose, onSave }) {
         </div>
       </div>
       <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer"><input type="checkbox" checked={v.is_active} onChange={set('is_active')} /> Tayangkan di website</label>
-      <details className="border border-slate-200 rounded-lg p-3">
-        <summary className="text-xs font-bold text-slate-600 cursor-pointer">Terjemahan Inggris (opsional, tampil saat pengunjung memilih EN)</summary>
-        <div className="grid sm:grid-cols-2 gap-3 mt-3">
-          {PF_EN.map(([k, l]) => <div key={k} className={['title', 'description', 'detail'].includes(k) ? 'sm:col-span-2' : ''}><label className="lbl">{l}</label>
-            {['description', 'detail'].includes(k) ? <textarea className="inp" rows={k === 'detail' ? 5 : 3} value={v.en[k] || ''} onChange={setEn(k)} /> : <input className="inp" value={v.en[k] || ''} onChange={setEn(k)} />}</div>)}
-        </div>
-      </details>
+      <TranslationBox lang="en" fields={PF_TR} value={v.en} onChange={(en) => setV({ ...v, en })} />
+      <TranslationBox lang="zh" fields={PF_TR} value={v.zh} onChange={(zh) => setV({ ...v, zh })} />
       <div className="flex justify-end gap-2 pt-1"><button type="button" className="btn btn-ghost" onClick={onClose}>Batal</button><button className="btn btn-primary" type="submit" disabled={busy}>Simpan</button></div>
     </Modal>
   );
@@ -82,7 +76,7 @@ export default function PortfolioAdmin() {
   const markManaged = () => (cfg && !cfg.managed ? saveCfg({ ...cfg, managed: true }) : null);
   const { items, load, toggle, remove, move, save, importMany } = useItems('portfolio', { onChange: markManaged });
   const [edit, setEdit] = useState(undefined);
-  const [fName, setFName] = useState(''), [fEn, setFEn] = useState('');
+  const [fName, setFName] = useState(''), [fEn, setFEn] = useState(''), [fZh, setFZh] = useState('');
   const filters = cfg ? cfg.filters : [];
   const cats = [['medis', PF_CAT.medis], ['kriogenik', PF_CAT.kriogenik], ['industri', PF_CAT.industri]].concat(filters.map((f) => [f.key, f.label])).concat([['lainnya', 'Lainnya']]);
   const catLabel = (k) => PF_CAT[k] || (filters.find((x) => x.key === k) || {}).label || k || '';
@@ -93,7 +87,7 @@ export default function PortfolioAdmin() {
     if (name.toLowerCase() === 'lainnya' || Object.values(PF_CAT).some((l) => l.toLowerCase() === name.toLowerCase()) || filters.some((f) => f.label.toLowerCase() === name.toLowerCase())) { toast('Nama filter itu sudah ada'); return; }
     const base = 'f-' + (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x');
     let key = base, n = 2; while (filters.some((f) => f.key === key)) key = base + '-' + (n++);
-    saveCfg({ ...cfg, filters: filters.concat([{ key, label: name, en: fEn.trim() }]) }).then(() => { setFName(''); setFEn(''); toast('Filter ditambahkan'); }).catch(fail);
+    saveCfg({ ...cfg, filters: filters.concat([{ key, label: name, en: fEn.trim(), zh: fZh.trim() }]) }).then(() => { setFName(''); setFEn(''); setFZh(''); toast('Filter ditambahkan'); }).catch(fail);
   };
   const delFilter = (f) => {
     const used = (items || []).filter((p) => p.category === f.key);
@@ -116,12 +110,13 @@ export default function PortfolioAdmin() {
         <div className="mb-2"><div className="text-sm font-bold text-slate-900">Tombol filter halaman Portofolio</div><div className="text-[11px] text-slate-500">Kelompok bawaan tidak bisa dihapus. Tambahkan kelompok baru di sini, lalu pilih saat menambah/mengedit proyek. Filter tambahan tampil setelah halaman Portofolio diatur dari admin.</div></div>
         <div className="flex flex-wrap gap-2 mb-3">
           {[PF_CAT.medis, PF_CAT.kriogenik, PF_CAT.industri].map((l) => <span key={l} className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-600">{l}</span>)}
-          {filters.map((f) => <span key={f.key} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-800">{f.label}{f.en && <span className="text-sky-500 font-normal">/ {f.en}</span>}<button type="button" className="text-sky-500 hover:text-red-600 leading-none" title="Hapus filter" onClick={() => delFilter(f)}>&times;</button></span>)}
+          {filters.map((f) => <span key={f.key} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-800">{f.label}{f.en && <span className="text-sky-500 font-normal">/ {f.en}</span>}{f.zh && <span className="text-sky-500 font-normal">/ {f.zh}</span>}<button type="button" className="text-sky-500 hover:text-red-600 leading-none" title="Hapus filter" onClick={() => delFilter(f)}>&times;</button></span>)}
           <span className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-600">Lainnya</span>
         </div>
-        <div className="grid sm:grid-cols-[1fr_1fr_auto] gap-2 items-end">
+        <div className="grid sm:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-end">
           <div><label className="lbl">Nama filter baru</label><input className="inp" maxLength="40" value={fName} onChange={(e) => setFName(e.target.value)} placeholder="Contoh: Pabrik Makanan & Minuman" /></div>
           <div><label className="lbl">Nama dalam bahasa Inggris (opsional)</label><input className="inp" maxLength="40" value={fEn} onChange={(e) => setFEn(e.target.value)} placeholder="Food & Beverage Plants" /></div>
+          <div><label className="lbl">Nama dalam bahasa Mandarin / 中文 (opsional)</label><input className="inp" maxLength="40" value={fZh} onChange={(e) => setFZh(e.target.value)} placeholder="食品饮料工厂" /></div>
           <button type="button" className="btn btn-primary" onClick={addFilter} disabled={!cfg}><i className="fa-solid fa-plus" /> Tambah filter</button>
         </div>
       </div>

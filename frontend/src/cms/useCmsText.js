@@ -11,8 +11,8 @@ export function useCmsText() {
     const ov = pick('text', scope, key);
     const idText = ov && ov.id != null ? ov.id : key;
     if (!translate || lang === 'id') return idText;
-    // English: terjemahan admin lebih dulu. 中文: kamus lebih dulu (admin belum punya kolom 中文), lalu English admin.
-    const out = lang === 'en' ? (ov && ov.en) || lookup(norm(idText)) : lookup(norm(idText)) || (ov && ov.en);
+    // Terjemahan admin untuk bahasa itu lebih dulu, lalu kamus. 中文 tanpa terjemahan: English admin.
+    const out = lang === 'en' ? (ov && ov.en) || lookup(norm(idText)) : (ov && ov.zh) || lookup(norm(idText)) || (ov && ov.en);
     return out != null && String(out).indexOf('<') === -1 ? out : idText;
   };
 }

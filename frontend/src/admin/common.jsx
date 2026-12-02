@@ -61,6 +61,31 @@ export function RowActions({ i, n, active, onMove, onToggle, onEdit, onDelete })
   );
 }
 
+/**
+ * Kolom terjemahan konten admin. `lang`: 'en' | 'zh'. `fields`: [[kunci, label, baris textarea (0 = input), lebar penuh?]].
+ * `value` = objek terjemahan ({ title, description, ... }), `onChange(objekBaru)`.
+ */
+export function TranslationBox({ lang, fields, value, onChange }) {
+  const zh = lang === 'zh';
+  const tag = zh ? '中文' : 'EN';
+  return (
+    <details className="border border-slate-200 rounded-lg p-3">
+      <summary className="text-xs font-bold text-slate-600 cursor-pointer">
+        {zh ? 'Terjemahan Mandarin / 中文 (opsional, tampil saat pengunjung memilih 中文; kosong = pakai English)' : 'Terjemahan Inggris (opsional, tampil saat pengunjung memilih EN)'}
+      </summary>
+      <div className="grid sm:grid-cols-2 gap-3 mt-3">
+        {fields.map(([k, label, rows, wide]) => {
+          const props = { className: 'inp', 'aria-label': label + ' (' + tag + ')', value: value[k] || '', onChange: (e) => onChange({ ...value, [k]: e.target.value }) };
+          return (
+            <div key={k} className={wide ? 'sm:col-span-2' : ''}><label className="lbl">{label} ({tag})</label>
+              {rows ? <textarea rows={rows} {...props} /> : <input {...props} />}</div>
+          );
+        })}
+      </div>
+    </details>
+  );
+}
+
 export const StatusChip = ({ on }) => (
   <span className={'text-[10px] font-bold px-2 py-0.5 rounded ' + (on ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600')}>{on ? 'TAYANG' : 'DISEMBUNYIKAN'}</span>
 );

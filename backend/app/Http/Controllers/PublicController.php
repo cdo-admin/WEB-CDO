@@ -23,7 +23,7 @@ class PublicController extends Controller
     public function siteContent(): JsonResponse
     {
         $rows = SiteContent::query()
-            ->select(['kind', 'key', 'scope', 'value_id', 'value_en', 'position'])
+            ->select(['kind', 'key', 'scope', 'value_id', 'value_en', 'value_zh', 'position'])
             ->orderBy('position')
             ->limit(5000)
             ->get();

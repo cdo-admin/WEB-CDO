@@ -1,12 +1,14 @@
 // Galeri Kegiatan: foto kegiatan kantor (outing, 17 Agustusan, buka bersama, dll) untuk halaman Galeri.
 import { useState } from 'react';
-import { Modal, PhotoStrip, RowActions, StatusChip } from './common.jsx';
-import { uploadMedia, useAdminToast, useFail } from './adminLib.js';
+import { Modal, PhotoStrip, RowActions, StatusChip, TranslationBox } from './common.jsx';
+import { trimFields, uploadMedia, useAdminToast, useFail } from './adminLib.js';
 import { useItems } from './useItems.js';
+
+const AC_TR = [['title', 'Judul', 0, true], ['description', 'Deskripsi', 4, true]];
 
 function AcForm({ p, onClose, onSave }) {
   const toast = useAdminToast(), fail = useFail();
-  const [v, setV] = useState(() => ({ title: '', event_date: '', description: '', image_url: '', is_active: true, ...(p || {}), en: { ...((p && p.en) || {}) }, photos: ((p && p.photos) || []).slice() }));
+  const [v, setV] = useState(() => ({ title: '', event_date: '', description: '', image_url: '', is_active: true, ...(p || {}), en: { ...((p && p.en) || {}) }, zh: { ...((p && p.zh) || {}) }, photos: ((p && p.photos) || []).slice() }));
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setV({ ...v, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
   const upCover = (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; setBusy(true); toast('Mengunggah foto…'); uploadMedia(f, 1600).then((u) => { setV((x) => ({ ...x, image_url: u })); toast('Foto terunggah'); }).catch(fail).finally(() => setBusy(false)); };
@@ -19,7 +21,7 @@ function AcForm({ p, onClose, onSave }) {
     if (!v.title.trim()) return;
     const n = (s) => (s || '').trim() || null;
     onSave({ title: v.title.trim(), event_date: n(v.event_date), description: n(v.description), image_url: n(v.image_url), photos: v.photos.slice(), is_active: v.is_active,
-      en: { title: (v.en.title || '').trim(), description: (v.en.description || '').trim() } });
+      en: trimFields(AC_TR, v.en), zh: trimFields(AC_TR, v.zh) });
   };
   return (
     <Modal title={p ? 'Edit kegiatan' : 'Tambah kegiatan'} onClose={onClose} onSubmit={submit}>
@@ -38,13 +40,8 @@ function AcForm({ p, onClose, onSave }) {
         <label className="btn btn-ghost cursor-pointer"><i className="fa-solid fa-images" /> Tambah foto (boleh pilih banyak)<input type="file" accept="image/*" multiple className="hidden" onChange={upGal} /></label>
       </div>
       <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer"><input type="checkbox" checked={v.is_active} onChange={set('is_active')} /> Tayangkan di website</label>
-      <details className="border border-slate-200 rounded-lg p-3">
-        <summary className="text-xs font-bold text-slate-600 cursor-pointer">Terjemahan Inggris (opsional, tampil saat pengunjung memilih EN)</summary>
-        <div className="space-y-3 mt-3">
-          <div><label className="lbl">Judul (EN)</label><input className="inp" value={v.en.title || ''} onChange={(e) => setV({ ...v, en: { ...v.en, title: e.target.value } })} /></div>
-          <div><label className="lbl">Deskripsi (EN)</label><textarea className="inp" rows="4" value={v.en.description || ''} onChange={(e) => setV({ ...v, en: { ...v.en, description: e.target.value } })} /></div>
-        </div>
-      </details>
+      <TranslationBox lang="en" fields={AC_TR} value={v.en} onChange={(en) => setV({ ...v, en })} />
+      <TranslationBox lang="zh" fields={AC_TR} value={v.zh} onChange={(zh) => setV({ ...v, zh })} />
       <div className="flex justify-end gap-2 pt-1"><button type="button" className="btn btn-ghost" onClick={onClose}>Batal</button><button className="btn btn-primary" type="submit" disabled={busy}>Simpan</button></div>
     </Modal>
   );

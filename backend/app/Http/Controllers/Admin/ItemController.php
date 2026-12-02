@@ -19,7 +19,7 @@ class ItemController extends Controller
 
     private function rules(string $type): array
     {
-        $common = ['sort_order' => 'nullable|integer', 'is_active' => 'boolean', 'title' => 'required|string|max:255', 'en' => 'nullable|array'];
+        $common = ['sort_order' => 'nullable|integer', 'is_active' => 'boolean', 'title' => 'required|string|max:255', 'en' => 'nullable|array', 'zh' => 'nullable|array'];
 
         return $common + match ($type) {
             'jobs' => [

@@ -12,7 +12,7 @@ export function ApplyButton({ role, children, ...rest }) {
 
 export function JobCard({ j }) {
   const { t, pick: pickText } = useI18n();
-  const pick = (k) => pickText(j[k], (j.en || {})[k]);
+  const pick = (k) => pickText(j[k], (j.en || {})[k], (j.zh || {})[k]);
   const c = JOB_COL[j.color] || JOB_COL.sky;
   return (
     <div className="p-8 bg-slate-50 rounded-sm border border-slate-200 shadow-luxury-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:border-sky-500 transition-colors">

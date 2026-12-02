@@ -10,6 +10,6 @@ class GalleryItem extends Model
 
     protected function casts(): array
     {
-        return ['is_active' => 'boolean', 'sort_order' => 'integer', 'en' => 'array', 'photos' => 'array', 'event_date' => 'date:Y-m-d'];
+        return ['is_active' => 'boolean', 'sort_order' => 'integer', 'en' => 'array', 'zh' => 'array', 'photos' => 'array', 'event_date' => 'date:Y-m-d'];
     }
 }

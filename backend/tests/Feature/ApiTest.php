@@ -77,6 +77,43 @@ class ApiTest extends TestCase
         $this->getJson('/api/jobs')->assertOk()->assertJsonMissing(['title' => 'Operator Filling']);
     }
 
+    public function test_admin_chinese_text_is_saved_and_served_publicly(): void
+    {
+        $auth = ['Authorization' => 'Bearer '.$this->adminToken()];
+        $row = ['kind' => 'text', 'key' => 'Tentang Kami', 'scope' => '', 'value_id' => 'Tentang Kami', 'value_en' => 'About Us'];
+
+        $this->putJson('/api/admin/site-content', ['rows' => [$row + ['value_zh' => '关于我们']]], $auth)->assertOk();
+        $this->getJson('/api/site-content')->assertOk()->assertJsonFragment(['value_zh' => '关于我们']);
+        $this->getJson('/api/admin/site-content?kind=text', $auth)->assertOk()->assertJsonFragment(['value_zh' => '关于我们']);
+
+        // Panel admin versi lama (tanpa kolom 中文) tidak boleh menghapus terjemahan 中文 yang sudah ada.
+        $this->putJson('/api/admin/site-content', ['rows' => [$row]], $auth)->assertOk();
+        $this->assertDatabaseHas('site_contents', ['key' => 'Tentang Kami', 'value_zh' => '关于我们']);
+
+        $this->putJson('/api/admin/site-content', ['rows' => [$row + ['value_zh' => null]]], $auth)->assertOk();
+        $this->assertDatabaseHas('site_contents', ['key' => 'Tentang Kami', 'value_zh' => null]);
+    }
+
+    public function test_admin_items_keep_chinese_translation(): void
+    {
+        $auth = ['Authorization' => 'Bearer '.$this->adminToken()];
+        $zh = ['title' => '灌装站操作员', 'description' => '操作气瓶灌装系统'];
+
+        foreach (['jobs', 'portfolio', 'gallery'] as $type) {
+            $id = $this->postJson("/api/admin/items/{$type}", ['title' => 'Uji', 'is_active' => true, 'zh' => $zh], $auth)
+                ->assertSuccessful()
+                ->assertJsonPath('zh.title', '灌装站操作员')
+                ->json('id');
+            $this->patchJson("/api/admin/items/{$type}/{$id}", ['zh' => ['title' => '新标题']], $auth)
+                ->assertOk()
+                ->assertJsonPath('zh.title', '新标题');
+        }
+
+        $this->getJson('/api/jobs')->assertOk()->assertJsonPath('jobs.0.zh.title', '新标题');
+        $this->getJson('/api/portfolio')->assertOk()->assertJsonPath('items.0.zh.title', '新标题');
+        $this->getJson('/api/gallery')->assertOk()->assertJsonPath('0.zh.title', '新标题');
+    }
+
     public function test_admin_inbox_lists_messages(): void
     {
         $this->postJson('/api/contact-messages', [

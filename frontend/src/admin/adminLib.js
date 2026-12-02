@@ -11,6 +11,9 @@ export function useFail() {
 }
 
 /* ---------------------------- Isi website (CMS) ---------------------------- */
+/** Rapikan terjemahan sebelum disimpan: hanya kunci di `fields`, spasi di tepi dibuang. */
+export const trimFields = (fields, obj) => Object.fromEntries(fields.map(([k]) => [k, ((obj || {})[k] || '').trim()]));
+
 export const upsert = (rows) => adminApi('/site-content', { method: 'PUT', body: { rows } });
 export const removeContent = (match) => adminApi('/site-content', { method: 'DELETE', body: match });
 export const listContent = (query) => adminApi('/site-content', { query });

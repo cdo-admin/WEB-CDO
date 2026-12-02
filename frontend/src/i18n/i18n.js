@@ -44,14 +44,16 @@ const RULES = {
 
 /**
  * Buat fungsi pencari terjemahan untuk `lang` ('en' | 'zh'; 'id' tidak perlu terjemahan -> selalu null).
- * `extra` = terjemahan English tambahan dari admin (CMS). Admin belum punya kolom 中文, jadi pada mode zh
- * kamus 中文 dipakai lebih dulu dan terjemahan English admin menjadi cadangan (lebih terbaca daripada Indonesia).
+ * `extra` = terjemahan English dari admin (CMS), `extraZh` = terjemahan 中文 dari admin.
+ * Mode en: English admin, lalu kamus. Mode zh: 中文 admin, lalu kamus 中文, lalu English admin
+ * (lebih terbaca daripada Indonesia).
  */
-export function makeLookup(extra, lang = 'en') {
+export function makeLookup(extra, lang = 'en', extraZh = {}) {
   const dict = DICTS[lang];
   if (!dict) return () => null;
   const base = (x) => {
     if (lang === 'en' && has(extra, x)) return extra[x];
+    if (lang === 'zh' && has(extraZh, x)) return extraZh[x];
     if (has(dict, x)) return dict[x];
     if (has(extra, x)) return extra[x];
     return null;
@@ -71,15 +73,18 @@ export function makeLookup(extra, lang = 'en') {
   };
 }
 
+const filled = (s) => (s != null && String(s).trim() ? String(s).trim() : '');
+
 /**
- * Pilih teks konten dari admin (lowongan, portofolio, galeri) yang hanya punya versi Indonesia (`id`)
- * dan English (`en`). Mode en: English admin, lalu kamus, lalu Indonesia.
- * Mode zh: kamus 中文 bila teks Indonesia-nya dikenal, lalu English, lalu Indonesia.
+ * Pilih teks konten dari admin (lowongan, portofolio, galeri) yang punya versi Indonesia (`id`),
+ * English (`en`), dan 中文 (`zh`). Mode en: English admin, lalu kamus, lalu Indonesia.
+ * Mode zh: 中文 admin, lalu kamus 中文 bila teks Indonesia-nya dikenal, lalu English, lalu Indonesia.
  */
-export function pickLocalized(lang, lookup, id, en) {
+export function pickLocalized(lang, lookup, id, en, zh) {
   const idText = id == null ? '' : String(id);
-  const enText = en != null && String(en).trim() ? String(en).trim() : '';
+  const enText = filled(en);
   if (lang === 'id') return idText;
+  if (lang === 'zh' && filled(zh)) return filled(zh);
   const dict = idText.trim() ? lookup(norm(idText)) : null;
   if (lang === 'en') return enText || (dict != null ? strip(dict) : idText);
   return dict != null ? strip(dict) : enText || idText;
