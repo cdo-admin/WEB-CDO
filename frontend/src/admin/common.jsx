@@ -39,8 +39,8 @@ export function PhotoStrip({ list, setList }) {
 /** Kotak modal admin. */
 export function Modal({ title, onClose, children, onSubmit }) {
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-start sm:items-center justify-center p-3 overflow-y-auto" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <form className="card w-full max-w-2xl p-5 sm:p-6 space-y-4 my-4" onSubmit={(e) => { e.preventDefault(); onSubmit(); }}>
+    <div className="fixed inset-0 z-50 bg-slate-900/60 flex justify-center p-3 overflow-y-auto" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <form className="card w-full max-w-2xl p-5 sm:p-6 space-y-4 my-auto" onSubmit={(e) => { e.preventDefault(); onSubmit(); }}>
         <div className="flex items-center justify-between"><h3 className="text-lg font-bold text-slate-900">{title}</h3><button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-700 text-xl" aria-label="Tutup">&times;</button></div>
         {children}
       </form>
