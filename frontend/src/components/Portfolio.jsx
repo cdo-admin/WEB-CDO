@@ -148,8 +148,8 @@ function PortfolioDetail({ p, onClose }) {
         <div className="relative bg-white rounded-sm shadow-2xl max-w-4xl mx-auto my-4 sm:my-8 overflow-hidden" role="dialog" aria-modal="true">
           <button type="button" onClick={onClose} className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/95 text-navy-900 shadow flex items-center justify-center text-xl leading-none" aria-label={t('Tutup')}>&times;</button>
           {p.image_url && (
-            <div className="relative h-56 sm:h-80 bg-slate-200">
-              <img src={assetUrl(p.image_url)} alt={p.image_alt || p.title} className="w-full h-full object-cover" />
+            <div className="relative bg-slate-100">
+              <img src={assetUrl(p.image_url)} alt={p.image_alt || p.title} className="w-full h-auto max-h-[70vh] object-contain" />
               {p.badge && <div className="absolute top-4 left-4 text-white text-[10px] tracking-[0.2em] uppercase font-mono px-3 py-1 rounded-sm" style={{ background: PF_BADGE[p.badge_color] || PF_BADGE.navy }}>{pick('badge')}</div>}
             </div>
           )}
